@@ -11,6 +11,7 @@ Ekron.dc.html   ← editable source of truth (the page)
 support.js      ← runtime that renders it (loads React/Babel from unpkg)
 data.js         ← scripted-walkthrough data + EN/RO copy for the
                   interactive modules (hero chat M0, tabs M1–M6)
+roi.html        ← the ROI calculator, self-contained, published at /roi
 assets/         ← images, videos, posters, OG image, favicon (shipped)
 uploads/        ← raw source originals, NOT published (kept for reference)
 ```

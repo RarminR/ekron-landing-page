@@ -34,6 +34,9 @@ jobs:
           cp support.js _site/support.js
           cp data.js _site/data.js
           cp -R assets/. _site/assets/
+          # The ROI calculator, self-contained, at ekron.ai/roi.
+          mkdir -p _site/roi
+          cp roi.html _site/roi/index.html
           # Tell GitHub Pages not to run Jekyll over the output.
           touch _site/.nojekyll
           # Custom domain — reassert it on every Actions deploy so it can't reset.

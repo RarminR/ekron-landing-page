@@ -1,0 +1,363 @@
+/* ekron.ai: the Ekron design system for the website. Square everywhere, no shadows on cards: tone and 1px
+   hairlines drawn inside the box. One easing for all motion. */
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ek-green: #2e5e3f;
+  --ek-deep: #1f4530;
+  --ek-mid: #4a7a5b;
+  --ek-soft: #8db49b;
+  --ek-pale: #bfd3c6;
+  --ek-sage: #dfe6e1;
+  --ek-mist: #eef4f0;
+  --ek-paper: #fdfdfb;
+  --ek-white: #ffffff;
+  --ek-ink: #1c1f1d;
+  --ek-text-2: #555b57;
+  --ek-muted: #6b716d;
+  --ek-night: #2b2e2c;
+  --ek-night-card: #3a3d3b;
+  --ek-amber: #8f5a00;
+  --ek-amber-bg: #f6e7c8;
+  --ek-ease: cubic-bezier(0.2, 0, 0, 1);
+  --ek-gutter: 24px;
+  --ek-section: 96px;
+  --ek-rail: 72px;
+  --ek-header: 72px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--ek-header) + 16px); -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--ek-ink);
+  background: var(--ek-paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+p, h1, h2, h3, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg { display: block; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--ek-green); color: var(--ek-white); }
+
+/* Focus: a 2px green ring, white on green and night. */
+:focus-visible { outline: 2px solid var(--ek-green); outline-offset: 2px; border-radius: 0; }
+.ek-ground-green :focus-visible, .ek-ground-night :focus-visible, .ek-rail :focus-visible { outline-color: var(--ek-white); }
+.ek-ask :focus-visible { outline-color: var(--ek-green); }
+
+.ek-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ek-skip {
+  position: absolute; left: 8px; top: -64px; z-index: 50;
+  padding: 12px 16px; background: var(--ek-green); color: var(--ek-white);
+  font-size: 16px; font-weight: 500; text-decoration: none;
+}
+.ek-skip:focus { top: 8px; outline-color: var(--ek-ink); }
+
+/* ---------- Type */
+.ek-display { font-size: 64px; line-height: 68px; font-weight: 700; letter-spacing: -0.025em; }
+.ek-display em { font-style: normal; color: var(--ek-pale); }
+.ek-title { font-size: 48px; line-height: 52px; font-weight: 700; letter-spacing: -0.02em; color: var(--ek-green); }
+.ek-title::after { content: ""; display: block; width: 96px; height: 8px; margin-top: 24px; background: currentColor; }
+.ek-lead { font-size: 22px; line-height: 32px; color: var(--ek-text-2); }
+.ek-card-title { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.01em; }
+.ek-body { font-size: 18px; line-height: 28px; color: var(--ek-text-2); }
+.ek-label, .ek-eyebrow { font-size: 14px; line-height: 20px; font-weight: 500; }
+.ek-eyebrow { color: var(--ek-green); margin-bottom: 16px; }
+.ek-note { font-size: 16px; line-height: 24px; }
+
+/* ---------- Grounds: green and night carry the page */
+.ek-ground-paper { background: var(--ek-paper); }
+.ek-ground-white { background: var(--ek-white); }
+.ek-ground-green { background: var(--ek-green); color: var(--ek-white); }
+.ek-ground-night { background: var(--ek-night); color: var(--ek-white); }
+.ek-ground-green .ek-title, .ek-ground-night .ek-title { color: var(--ek-white); }
+.ek-ground-green .ek-lead, .ek-ground-green .ek-body, .ek-ground-green .ek-note { color: var(--ek-sage); }
+.ek-ground-night .ek-lead, .ek-ground-night .ek-body, .ek-ground-night .ek-note { color: var(--ek-sage); }
+.ek-ground-green .ek-eyebrow { color: var(--ek-pale); }
+.ek-ground-night .ek-eyebrow { color: var(--ek-soft); }
+
+/* ---------- Layout: the rail, the header, the container, the sections */
+.ek-rail { display: none; }
+@media (min-width: 1024px) {
+  body { padding-left: var(--ek-rail); }
+  .ek-rail { display: block; position: fixed; inset: 0 auto 0 0; width: var(--ek-rail); background: var(--ek-green); z-index: 30; }
+  .ek-rail-tile { display: flex; width: var(--ek-rail); height: var(--ek-header); align-items: center; justify-content: center; background: var(--ek-deep); }
+  .ek-rail-mark { width: 28px; height: auto; fill: var(--ek-white); }
+}
+
+.ek-header {
+  position: sticky; top: 0; z-index: 20; height: var(--ek-header);
+  background: var(--ek-paper); box-shadow: inset 0 -1px 0 var(--ek-sage);
+}
+.ek-header-inner {
+  max-width: calc(1200px + 2 * var(--ek-gutter)); height: 100%; margin: 0 auto; padding: 0 var(--ek-gutter);
+  display: flex; align-items: center; gap: 32px;
+}
+.ek-logo { display: block; flex: none; }
+.ek-logo img { width: 123px; height: auto; }
+.ek-nav { display: flex; gap: 24px; margin-left: auto; }
+.ek-nav a { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ek-text-2); text-decoration: none; padding: 6px 0; }
+.ek-nav a:hover { color: var(--ek-green); }
+.ek-header-actions { display: flex; gap: 12px; margin-left: 8px; }
+/* Five links and two buttons need the room: under 1100 the links go, under 768 only Book a demo stays. */
+@media (max-width: 1099px) { .ek-nav { display: none; } .ek-header-actions { margin-left: auto; } }
+@media (max-width: 767px) { .ek-header-actions .ek-header-live { display: none; } }
+
+.ek-container { max-width: calc(1200px + 2 * var(--ek-gutter)); margin: 0 auto; padding: 0 var(--ek-gutter); position: relative; }
+.ek-section { padding: var(--ek-section) 0; position: relative; }
+.ek-intro { max-width: 840px; margin-bottom: 56px; }
+.ek-intro .ek-lead { margin-top: 24px; }
+.ek-grid { display: grid; gap: 24px; }
+.ek-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ek-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1199px) { .ek-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1023px) { .ek-grid-3 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) { .ek-grid-4 { grid-template-columns: minmax(0, 1fr); } }
+.ek-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.ek-closing-line { margin-top: 40px; font-size: 18px; line-height: 28px; font-weight: 500; color: var(--ek-green); }
+.ek-ground-green .ek-closing-line { color: var(--ek-pale); }
+
+/* ---------- Buttons and links */
+.ek-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 48px; padding: 0 20px; border: 0; border-radius: 0;
+  font-size: 16px; line-height: 24px; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color 160ms var(--ek-ease), color 160ms var(--ek-ease);
+}
+.ek-btn-small { height: 36px; padding: 0 14px; font-size: 14px; line-height: 20px; }
+.ek-btn-primary { background: var(--ek-green); color: var(--ek-white); }
+.ek-btn-primary:hover { background: var(--ek-deep); }
+.ek-btn-secondary { background: transparent; color: var(--ek-green); box-shadow: inset 0 0 0 1px var(--ek-green); }
+.ek-btn-secondary:hover { background: var(--ek-mist); }
+.ek-btn-white { background: var(--ek-white); color: var(--ek-green); }
+.ek-btn-white:hover { background: var(--ek-mist); }
+.ek-btn-outline-white { background: transparent; color: var(--ek-white); box-shadow: inset 0 0 0 1px var(--ek-white); }
+.ek-btn-outline-white:hover { background: var(--ek-deep); }
+.ek-btn-quiet { background: transparent; color: var(--ek-green); padding: 0 8px; }
+.ek-link-white { color: var(--ek-white); font-weight: 500; text-underline-offset: 4px; }
+.ek-link-white:hover { color: var(--ek-pale); }
+
+/* ---------- 1. Hero */
+.ek-hero { overflow: hidden; }
+.ek-hero-mark { position: absolute; right: -6%; top: 50%; height: 128%; width: auto; transform: translateY(-50%); fill: var(--ek-deep); opacity: 0.55; pointer-events: none; }
+.ek-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.ek-hero-text .ek-lead { margin-top: 24px; color: var(--ek-sage); }
+.ek-hero-text .ek-actions { margin-top: 40px; }
+.ek-hero-text .ek-note { margin-top: 20px; color: var(--ek-pale); }
+@media (max-width: 1023px) { .ek-hero-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* The ask demo: a white panel, one ask at a time once script runs, all three stacked without it. */
+.ek-ask { background: var(--ek-white); color: var(--ek-ink); }
+.ek-ask-items { padding: 20px; }
+.ek-ask-item + .ek-ask-item { margin-top: 24px; padding-top: 24px; box-shadow: inset 0 1px 0 var(--ek-sage); }
+.js .ek-ask-items { display: grid; }
+.js .ek-ask-item { grid-area: 1 / 1; margin: 0; padding: 0; box-shadow: none; transition: opacity 320ms var(--ek-ease); }
+.js .ek-ask-item:not(.is-active) { opacity: 0; visibility: hidden; }
+.ek-ask-bar { display: flex; align-items: flex-start; gap: 12px; padding: 12px; box-shadow: inset 0 0 0 1px var(--ek-sage); }
+.ek-ask-mark { flex: none; width: 18px; height: auto; margin-top: 3px; fill: var(--ek-green); }
+.ek-ask-question { flex: 1; font-size: 16px; line-height: 24px; font-weight: 500; }
+.ek-ask-question .ek-ch { visibility: hidden; }
+.ek-ask-question .ek-ch.is-on { visibility: visible; }
+.ek-ask-send { flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: -4px -4px -4px 0; background: var(--ek-green); color: var(--ek-white); }
+.ek-ask-answer { margin-top: 16px; font-size: 16px; line-height: 24px; color: var(--ek-ink); }
+.ek-ask-table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.ek-ask-table th { text-align: left; font-weight: 500; color: var(--ek-muted); padding: 8px 8px 8px 0; box-shadow: inset 0 -1px 0 var(--ek-sage); }
+.ek-ask-table td { padding: 8px 8px 8px 0; box-shadow: inset 0 -1px 0 var(--ek-sage); vertical-align: middle; }
+.ek-ask-table th:last-child, .ek-ask-table td:last-child { padding-right: 0; }
+.ek-num { font-variant-numeric: tabular-nums; text-align: right; }
+.ek-ask-table th:not(:first-child) { text-align: right; }
+.ek-ask-table td:nth-child(2):not(.ek-num) { text-align: left; }
+.ek-rhythm { display: inline-flex; gap: 3px; vertical-align: middle; }
+.ek-rhythm span, .ek-rhythm-legend span span { display: inline-block; width: 10px; height: 10px; }
+.ek-rhythm-full { background: var(--ek-green); }
+.ek-rhythm-half { background: linear-gradient(to top, var(--ek-green) 50%, transparent 50%); box-shadow: inset 0 0 0 1px var(--ek-green); }
+.ek-rhythm-none { box-shadow: inset 0 0 0 1px var(--ek-green); }
+.ek-rhythm-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 12px; line-height: 16px; color: var(--ek-muted); }
+.ek-rhythm-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.ek-decision { margin-top: 16px; padding: 12px 16px; background: var(--ek-mist); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.ek-decision p { flex: 1 1 220px; font-size: 14px; line-height: 20px; color: var(--ek-ink); }
+.ek-decision-buttons { display: flex; gap: 4px; }
+.ek-decision .ek-btn { cursor: default; }
+.ek-ask-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; box-shadow: inset 0 1px 0 var(--ek-sage); font-size: 14px; line-height: 20px; color: var(--ek-muted); }
+.ek-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; margin: -6px -10px; background: transparent; border: 0; color: var(--ek-green); font-size: 14px; line-height: 20px; font-weight: 500; cursor: pointer; }
+.ek-toggle[hidden] { display: none; }
+.ek-toggle > span { display: inline-flex; align-items: center; gap: 6px; }
+.ek-toggle[aria-pressed="false"] .ek-toggle-play, .ek-toggle[aria-pressed="true"] .ek-toggle-pause { display: none; }
+.js [data-ask-row].is-waiting { opacity: 0; }
+.js [data-ask-row] { transition: opacity 240ms var(--ek-ease); }
+
+/* ---------- 2. The problem */
+.ek-fact { padding: 32px; background: var(--ek-sage); display: flex; flex-direction: column; gap: 12px; }
+.ek-fact .ek-label { color: var(--ek-text-2); }
+.ek-fact-figure { font-size: 48px; line-height: 52px; font-weight: 700; letter-spacing: -0.02em; color: var(--ek-green); }
+.ek-fact .ek-body { font-size: 16px; line-height: 24px; }
+
+/* ---------- 3. How it works: inputs, the memory, the agents, joined by lines */
+.ek-diagram { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 112px; align-items: center; }
+.ek-diagram-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ek-diagram-lines .ek-line { fill: none; stroke: var(--ek-soft); stroke-width: 1; opacity: 0.7; }
+.ek-diagram-lines .ek-pulse { fill: none; stroke: var(--ek-white); stroke-width: 2; stroke-linecap: square; opacity: 0; }
+.ek-diagram-col { position: relative; display: flex; flex-direction: column; gap: 16px; }
+.ek-diagram-head { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ek-pale); }
+.ek-chips { display: flex; flex-direction: column; gap: 10px; }
+.ek-chip { padding: 12px 16px; background: var(--ek-deep); color: var(--ek-white); font-size: 16px; line-height: 24px; font-weight: 500; }
+.ek-chip-system { background: var(--ek-pale); color: var(--ek-ink); }
+.ek-chip-open { background: transparent; color: var(--ek-pale); outline: 1px dashed var(--ek-soft); outline-offset: -1px; }
+.ek-memory { padding: 32px; background: var(--ek-white); color: var(--ek-ink); }
+.ek-memory-title { font-size: 24px; line-height: 32px; font-weight: 700; color: var(--ek-green); }
+.ek-memory-line { margin-top: 8px; font-size: 16px; line-height: 24px; color: var(--ek-text-2); }
+.ek-diagram-foot { margin-top: 48px; font-size: 22px; line-height: 32px; font-weight: 500; color: var(--ek-white); }
+@media (max-width: 1023px) {
+  .ek-diagram { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .ek-diagram-lines { display: none; }
+}
+
+/* ---------- 4. Your AI employees */
+.ek-card { padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+.ek-card-white { background: var(--ek-white); box-shadow: inset 0 0 0 1px var(--ek-sage); }
+.ek-card-sage { background: var(--ek-mist); }
+.ek-card-deep { background: var(--ek-deep); }
+.ek-card .ek-body { font-size: 16px; line-height: 24px; }
+.ek-glyph-tile { display: flex; width: 56px; height: 56px; align-items: center; justify-content: center; background: var(--ek-mist); margin-bottom: 8px; }
+.ek-glyph { --ek-ink: var(--ek-green); --ek-cut: var(--ek-mist); }
+.ek-glyph .ek-i { fill: var(--ek-ink); }
+.ek-glyph .ek-c { fill: var(--ek-cut); }
+.ek-glyph .ek-is { stroke: var(--ek-ink); }
+.ek-glyph .ek-cs { stroke: var(--ek-cut); }
+.ek-card-title { color: inherit; }
+.ek-card-white .ek-card-title, .ek-card-sage .ek-card-title { color: var(--ek-ink); }
+.ek-card-icon { color: var(--ek-green); margin-bottom: 8px; }
+
+/* ---------- 5. Watch an agent work */
+.no-js .ek-tablist { display: none; }
+.ek-tablist { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.ek-tab {
+  padding: 12px 20px; border: 0; border-radius: 0; background: var(--ek-night-card); color: var(--ek-white);
+  font-size: 16px; line-height: 24px; font-weight: 500; cursor: pointer;
+  transition: background-color 160ms var(--ek-ease), color 160ms var(--ek-ease);
+}
+.ek-tab:hover { background: #474a48; }
+.ek-tab[aria-selected="true"] { background: var(--ek-white); color: var(--ek-ink); }
+.ek-tabpanel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+.ek-tabpanel + .ek-tabpanel { margin-top: 64px; }
+.js .ek-tabpanel + .ek-tabpanel { margin-top: 0; }
+.ek-tabpanel[hidden] { display: none; }
+.ek-tabpanel.is-entering { animation: ek-fade 320ms var(--ek-ease); }
+@keyframes ek-fade { from { opacity: 0; } to { opacity: 1; } }
+.ek-tabpanel-tab { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ek-soft); margin-bottom: 8px; }
+.js .ek-tabpanel-tab { display: none; }
+.ek-work-text .ek-card-title { color: var(--ek-white); }
+.ek-bullets { margin: 16px 0 24px; display: flex; flex-direction: column; gap: 10px; }
+.ek-bullets li { position: relative; padding-left: 20px; font-size: 18px; line-height: 28px; color: var(--ek-sage); }
+.ek-bullets li::before { content: ""; position: absolute; left: 0; top: 11px; width: 6px; height: 6px; background: var(--ek-soft); }
+.ek-log { background: var(--ek-white); color: var(--ek-ink); }
+.ek-log-head { display: flex; align-items: center; gap: 12px; padding: 14px 20px; box-shadow: inset 0 -1px 0 var(--ek-sage); }
+.ek-avatar { display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; background: var(--ek-green); flex: none; }
+.ek-avatar-mark { width: 16px; height: auto; fill: var(--ek-white); }
+.ek-log-agent { font-size: 16px; line-height: 24px; font-weight: 700; }
+.ek-log-when { margin-left: auto; font-size: 14px; line-height: 20px; color: var(--ek-muted); }
+.ek-log-row { display: grid; grid-template-columns: 44px 32px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 14px 20px; }
+.ek-log-row + .ek-log-row { box-shadow: inset 0 1px 0 var(--ek-sage); }
+.ek-log-time { font-size: 14px; line-height: 32px; color: var(--ek-muted); font-variant-numeric: tabular-nums; }
+.ek-log-icon { display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; background: var(--ek-mist); color: var(--ek-green); }
+.ek-log-text { display: flex; flex-direction: column; padding-top: 4px; }
+.ek-log-title { font-size: 16px; line-height: 24px; font-weight: 700; }
+.ek-log-line { font-size: 14px; line-height: 20px; color: var(--ek-muted); }
+.ek-tag { align-self: start; margin-top: 5px; padding: 2px 8px; font-size: 12px; line-height: 18px; font-weight: 500; white-space: nowrap; }
+.ek-tag-neutral { background: var(--ek-sage); color: var(--ek-ink); }
+.ek-tag-attention { background: var(--ek-amber-bg); color: var(--ek-amber); }
+.ek-tag-positive { background: var(--ek-pale); color: var(--ek-deep); }
+.js .ek-log-row { transition: opacity 420ms var(--ek-ease), transform 420ms var(--ek-ease); }
+.js .ek-log-row.is-waiting { opacity: 0; transform: translateY(8px); }
+@media (max-width: 1023px) { .ek-tabpanel { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+@media (max-width: 559px) {
+  .ek-log-row { grid-template-columns: 32px minmax(0, 1fr); padding: 14px 16px; }
+  .ek-log-time { grid-column: 1 / -1; line-height: 20px; }
+  .ek-tag { grid-column: 2; justify-self: start; margin-top: 0; }
+  .ek-log-head { padding: 14px 16px; }
+}
+
+/* ---------- 6. Control: the sage cards above */
+
+/* ---------- 7. Pilot */
+.ek-steps { counter-reset: none; }
+.ek-step-n { display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; background: var(--ek-mid); color: var(--ek-white); font-size: 20px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+.ek-card-deep .ek-card-title { color: var(--ek-white); }
+
+/* ---------- 8. Questions */
+.ek-faq-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; align-items: start; }
+.ek-faq-grid .ek-intro { margin-bottom: 0; }
+.ek-faq-item { box-shadow: inset 0 -1px 0 var(--ek-night-card); }
+.ek-faq-item:first-child { box-shadow: inset 0 1px 0 var(--ek-night-card), inset 0 -1px 0 var(--ek-night-card); }
+.ek-faq-item summary { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 24px 0; cursor: pointer; list-style: none; }
+.ek-faq-item summary::-webkit-details-marker { display: none; }
+.ek-faq-q { font-size: 20px; line-height: 28px; font-weight: 700; }
+.ek-faq-sign { flex: none; display: flex; width: 28px; height: 28px; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px var(--ek-soft); color: var(--ek-white); }
+.ek-faq-item[open] .ek-faq-plus, .ek-faq-item:not([open]) .ek-faq-minus { display: none; }
+.ek-faq-item .ek-body { padding: 0 52px 28px 0; }
+@media (max-width: 1023px) { .ek-faq-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
+/* ---------- 9. Closing band */
+.ek-contact { overflow: hidden; }
+.ek-contact-mark { position: absolute; right: -9%; top: 50%; height: 150%; width: auto; transform: translateY(-50%); fill: var(--ek-mid); pointer-events: none; }
+.ek-contact .ek-container > * { max-width: 680px; position: relative; }
+.ek-contact .ek-lead { margin-top: 24px; }
+.ek-contact .ek-actions { margin-top: 40px; }
+.ek-contact .ek-note { margin-top: 24px; }
+
+/* ---------- 10. Footer */
+.ek-footer { padding: 48px 0; }
+.ek-footer-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; }
+.ek-footer-inner img { width: 123px; height: auto; }
+.ek-footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.ek-footer-links a { font-size: 16px; line-height: 24px; color: var(--ek-sage); text-decoration: none; }
+.ek-footer-links a:hover { color: var(--ek-white); text-decoration: underline; text-underline-offset: 4px; }
+.ek-footer-copy { margin-left: auto; font-size: 14px; line-height: 20px; color: var(--ek-pale); }
+
+/* ---------- Phones */
+@media (max-width: 767px) {
+  :root { --ek-gutter: 16px; --ek-section: 64px; }
+  .ek-display { font-size: 44px; line-height: 48px; }
+  .ek-title { font-size: 32px; line-height: 36px; }
+  .ek-title::after { margin-top: 20px; }
+  .ek-lead, .ek-diagram-foot { font-size: 18px; line-height: 28px; }
+  .ek-body, .ek-bullets li { font-size: 16px; line-height: 24px; }
+  .ek-bullets li::before { top: 9px; }
+  .ek-intro { margin-bottom: 40px; }
+  .ek-header-inner { gap: 16px; }
+  .ek-card, .ek-fact, .ek-memory { padding: 24px; }
+  .ek-fact-figure { font-size: 40px; line-height: 44px; }
+  .ek-ask-items { padding: 16px; }
+  .ek-ask-foot { padding: 12px 16px; }
+  .ek-footer-copy { margin-left: 0; width: 100%; }
+}
+
+/* ---------- Motion: blocks fade in and rise once as they scroll into view */
+.js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 560ms var(--ek-ease), transform 560ms var(--ek-ease); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* Under reduced motion nothing moves and every final state shows. */
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal], .js .ek-log-row.is-waiting, .js [data-ask-row].is-waiting { opacity: 1; transform: none; transition: none; }
+  .ek-ask-question .ek-ch { visibility: visible; }
+  .js .ek-ask-items { display: block; }
+  .js .ek-ask-item:not(.is-active) { opacity: 1; visibility: visible; }
+  .js .ek-ask-item + .ek-ask-item { margin-top: 24px; padding-top: 24px; box-shadow: inset 0 1px 0 var(--ek-sage); }
+  .ek-tabpanel.is-entering { animation: none; }
+  .ek-diagram-lines .ek-pulse { display: none; }
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}

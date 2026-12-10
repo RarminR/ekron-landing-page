@@ -1,841 +1,512 @@
-/* Ekron landing — scripted-walkthrough data + copy (EN/RO).
+/* Ekron landing: every word of the page, in English and Romanian, keyed by section.
  *
- * Everything the interactive modules (M0 hero chat, M1–M6 tabs) render comes
- * from this one file: sample customers, SKUs, prices, every conversation
- * script, and all new-section copy in both languages. No network, no model
- * calls — the page only plays back what is written here.
+ * build.mjs renders index.template.html with these strings into static HTML: `{{ ui.hero.h1 }}` is filled at
+ * build time, so every word is in the HTML the server sends. site.js only animates what is already there.
  *
- * Sample entities are reused from the live ERP demo (Magazin Aurora, Metro
- * Cluj, Borsec, Pepsi, …). Product names, SKUs and order numbers are the same
- * in both languages.
+ * Strings marked "placeholder" were written to stand in for copy on the approved design canvas that could not be
+ * read while building. Replace them with the canvas copy before launch.
  *
- * [INCUMBENT_ERP]: `ERP_NAME` below stays "your ERP" / "ERP-ul tău" until a
- * real incumbent ERP name is confirmed.
+ * Romanian uses the comma-below letters ș and ț, never the cedilla forms.
  */
 window.EKRON_DATA = (function () {
   'use strict';
 
-  var ERP_EN = 'your ERP';
-  var ERP_RO = 'ERP-ul tău';
+  var BOOK = 'https://calendly.com/armin-asgari2006/30min';
+  var TRY = 'https://try.ekron.ai';
+  var EMAIL = 'armin@ekron.ai';
 
   /* ------------------------------------------------------------------ EN */
 
   var en = {
-    erp: ERP_EN,
+    lang: 'en',
+    path: '/',
+    links: { book: BOOK, try: TRY, email: EMAIL },
 
     ui: {
-      nav: { optimizer: 'Optimizer', erp: 'Ekron ERP', demo: 'Live demo', cta: 'Book a demo' },
-      hero: {
-        eyebrow: 'Ekron Optimizer, for the ERP you already run',
-        h1a: 'Keep your ERP.',
-        h1b: 'Let the work around it run itself.',
-        sub: 'Ekron reads orders out of email and WhatsApp and writes them into your ERP. It chases customers before they stop ordering, prices RFQs, plans the day for reps and drivers, and tells you when something is wrong. It asks before it writes.',
-        ctaDemo: 'Book a demo',
-        ctaSee: 'See it work'
+      meta: {
+        title: 'Ekron: AI employees for wholesale distributors',
+        description: 'Ekron connects to your email, WhatsApp, phone and ERP, and its agents take orders, follow up with customers and answer the hard questions. A person approves every write. Free 30 day pilot.',
+        ogAlt: 'Ekron: AI employees inside the workflows you already run. You approve.',
       },
-      duo: {
-        aTitle: 'Ekron Optimizer',
-        aSub: 'Keeps your ERP and runs the work around it. See it work',
-        bTitle: 'Ekron ERP',
-        bSub: 'Replaces the whole stack. One distributor already runs on it'
-      },
-      painClose: "Built with a distributor, on a distributor's data. It already knows what a route, a return and a rebate are.",
-      see: {
-        eyebrow: '◆ See it work',
-        h2: 'One inbox, one chat, your ERP underneath.',
-        lead: 'Every module below is a scripted walkthrough on sample data. Click into it.',
-        tabs: ['Inbox → ERP', 'Churn and reorder', 'RFQ quotes', 'Reps in the field', 'Dispatch', 'Alerts']
-      },
-      works: {
-        eyebrow: '◆ Works with the ERP you have',
-        h2: 'Nothing to replace. Nothing to re-key.',
-        cards: [
-          { title: 'Cloud ERP', body: "Connects through the ERP's API.", note: 'WinMentor, Charisma, SAP Business One, Senior ERP and other systems distributors already run.' },
-          { title: 'On-premise ERP', body: 'A Docker connector runs on your own server, next to the ERP database. Only what a job needs leaves the building, encrypted.', note: '' },
-          { title: 'No ERP yet', body: 'Run it on a spreadsheet. Same inbox, same agents, same rules. Move to an ERP when you outgrow it.', note: '' }
-        ]
-      },
-      ways: {
-        eyebrow: '◆ Two ways to run Ekron',
-        h2: "Start on top. Replace when you're ready.",
-        cols: ['CAPABILITY', 'Optimizer', 'Ekron ERP'],
-        rows: [
-          ['Your current ERP', 'stays', 'replaced, on the date you pick'],
-          ['Orders from email, WhatsApp, PDF, voice', 'yes', 'yes'],
-          ['Churn and reorder messages', 'yes', 'yes'],
-          ['RFQ quotes', 'yes', 'yes'],
-          ['Rep visit list and collections', 'yes', 'yes'],
-          ['Driver routes', 'yes', 'yes'],
-          ['Stock, pricing, invoicing, commissions', 'read from your ERP', 'native'],
-          ['Reporting', 'on top of your data', '72 reports built in'],
-          ['Migration', 'none', 'full history, verified by you first'],
-          ['Time to first order written', 'under a week', 'after the migration you verify']
-        ]
-      },
-      erpSec: {
-        eyebrow: '◆ Ekron ERP',
-        h2: 'Or replace the whole stack.',
-        lead: 'When you want one system that is the record, not a layer on it, Ekron ERP is the same team and the same assistant running everything. One distributor already does, with the old ERP switched off.'
-      },
-      cta: {
-        h2: 'See Ekron run on your numbers.',
-        sub: "Forward us three real order emails. We'll show them written into your ERP, live, in a 30-minute call.",
-        fine: 'Your data or ours. No slides, just the system.',
+      skip: 'Skip to the content',
+      nav: {
+        label: 'Main',
+        home: 'Ekron home',
+        how: 'How it works',
+        team: 'AI employees',
+        control: 'Control',
+        pilot: 'Pilot',
+        questions: 'Questions',
+        live: 'Live demo',
         book: 'Book a demo',
-        live: 'Try the live demo'
       },
-      footer: "Ekron Optimizer for the ERP you have, and Ekron ERP for when you're ready to switch. You can just ask it.",
-      common: {
-        you: 'You', ekron: 'Ekron',
-        confirm: 'Confirm', cancel: 'Cancel', runAgain: 'Run again',
-        send: 'Send', edit: 'Edit', skip: 'Skip', adjust: 'Adjust',
-        doIt: 'Do it', ignore: 'Ignore',
-        sample: 'Sample data · scripted walkthrough',
-        waitNote: 'It shows you the exact change and waits for your yes.',
-        liveOps: 'LIVE OPERATIONS',
-        ask: 'Ask',
-        askPlaceholder: 'Tell it what you need…',
-        cancelled: 'Nothing written. Pick another prompt.'
-      }
-    },
 
-    /* M0 — the chat front door (hero card). Chips rotate until clicked. */
-    m0: {
-      fallback: 'I don’t have that one wired into the demo — book a demo to ask it about your own numbers.',
-      chips: [
-        {
-          id: 'order',
-          label: 'Add the order Magazin Aurora just sent, it needs to ship today',
-          short: 'Add Aurora\u2019s order',
-          keywords: ['order', 'add', 'ship', 'aurora', 'email order'],
-          says: 'Read it from their email at 08:52. 6 lines, all matched. 1 short: Borsec 0.5L ×12, they want 40 cases, 32 in stock. Draft: send 32 now, 8 on Thursday.',
-          head: 'ORDER DRAFT · MAGAZIN AURORA · SHIP TODAY',
-          rows: [
-            { l: '32 × Borsec 0.5L ×12 · €7.20', v: '€230.40', note: '8 follow Thu' },
-            { l: '20 × Pepsi 2L ×6 · €13.80', v: '€276.00' },
-            { l: '10 × Lays Sare 140g ×20 · €24.00', v: '€240.00' },
-            { l: '8 × Aqua Carpatica 2L ×6 · €10.20', v: '€81.60' },
-            { l: '5 × Ursus Premium ×24 · €26.40', v: '€132.00' },
-            { l: '2 × Margarină Unirea ×40 · €58.00', v: '€116.00' },
-            { l: "Total · Aurora's tier", v: '€1,076.00', total: true }
-          ],
-          confirmLabel: 'Confirm and write to ' + ERP_EN,
-          done: 'Written · SO-48213 · Dispatch has it on today’s Van 2.'
-        },
-        {
-          id: 'churn',
-          label: 'Who’s about to stop ordering?',
-          short: 'Who\u2019s about to stop ordering?',
-          keywords: ['stop', 'churn', 'quiet', 'risk', 'losing', 'stopped'],
-          says: '3 customers below their usual pattern.',
-          head: 'AT RISK · THIS WEEK',
-          rows: [
-            { l: 'Boutique HoReCa Someș · usual €1,240/wk, last 3 wks €410', v: '−67%', tone: 'neg' },
-            { l: 'La Doi Pași Gheorgheni · ordering less each week', v: '−38%', tone: 'neg' },
-            { l: 'Profi Mănăștur · usual reorder every 9 days', v: 'day 12', tone: 'neg' }
-          ],
-          confirmLabel: 'Send them their reorder offer',
-          done: '3 sent · 2 WhatsApp, 1 email · replies show up here.'
-        },
-        {
-          id: 'inbox',
-          label: 'What did the inbox bring in this morning?',
-          short: 'This morning\u2019s inbox',
-          keywords: ['inbox', 'morning', 'email', 'whatsapp', 'brought', 'today'],
-          says: '14 orders since 06:00. 9 email, 4 WhatsApp, 1 PDF. 13 written to ' + ERP_EN + '. 1 waiting on you: Metro Cluj asked for last month’s price on Margarină Unirea ×40, the current list is 4% higher.',
-          head: 'WAITING ON YOU · METRO CLUJ',
-          rows: [
-            { l: '6 × Margarină Unirea ×40 · last month €55.80', v: 'now €58.00' }
-          ],
-          choice: [
-            { label: 'Keep current price', done: 'Written · SO-48219 · at €58.00.' },
-            { label: 'Give last month’s price', done: 'Written · SO-48219 · at €55.80.' }
-          ]
-        },
-        {
-          id: 'owed',
-          label: 'Who owes us before Radu’s route today?',
-          short: 'Who owes us today?',
-          keywords: ['owe', 'owes', 'overdue', 'invoice', 'collect', 'collections', 'debt'],
-          says: '4 customers on the route have open invoices.',
-          head: 'OPEN BALANCES · RADU’S ROUTE',
-          rows: [
-            { l: 'Market Dorobanți · 2 invoices · 41 days', v: '€2,140', tone: 'neg' },
-            { l: 'Profi Mănăștur · 1 invoice · 12 days', v: '€480' },
-            { l: 'La Doi Pași Gheorgheni · 1 invoice · 8 days', v: '€310' },
-            { l: 'Hostel Nord · 1 invoice · 5 days', v: '€190' }
-          ],
-          confirmLabel: 'Put it on his visit list',
-          done: 'Added. He sees it before each stop.'
-        },
-        {
-          id: 'routes',
-          label: 'Plan today’s routes',
-          short: 'Plan today\u2019s routes',
-          keywords: ['route', 'routes', 'plan', 'driver', 'drivers', 'van', 'delivery'],
-          says: '31 orders ready. 2 vans. Van 1: 23 stops, 142 km. Van 2: 8 stops, 61 km. Both back by 16:30.',
-          head: 'ROUTES · TODAY',
-          rows: [
-            { l: 'Van 1', v: '23 stops · 142 km' },
-            { l: 'Van 2', v: '8 stops · 61 km' }
-          ],
-          confirmLabel: 'Send to drivers',
-          done: 'Sent · both drivers have the stop order and the collections notes.'
-        }
-      ]
-    },
+      hero: {
+        eyebrow: 'AI-powered operations for wholesale distributors',
+        h1: 'AI employees inside the workflows you already run.',
+        h1em: 'You approve.',
+        lead: 'Ekron connects to your email, WhatsApp, phone and ERP. Its agents take orders, follow up with customers and answer the questions that used to take a week. Nothing reaches your ERP until a person says yes.',
+        book: 'Book a demo',
+        try: 'Try the live demo',
+        note: 'Free 30 day pilot on your own orders. No migration, and your team keeps the ERP it knows.',
+      },
 
-    /* M1 — Inbox → ERP. Three items, each end-to-end. */
-    m1: {
-      inboxTitle: 'Inbox',
-      draftTitle: 'Draft order',
-      readNote: 'Click an item. Ekron reads it and builds the order line by line.',
-      items: [
-        {
-          id: 'email',
-          kind: 'EMAIL',
-          from: 'Magazin Aurora',
-          title: 'Order for Thursday',
-          time: '08:41',
-          /* Message body as segments; hl segments become order lines in order. */
-          segs: [
-            { t: 'Hi, for Thursday please send ' },
-            { t: '20 cases of Pepsi 2L', hl: 0 },
-            { t: ', ' },
-            { t: '10 Lays salted 140g', hl: 1 },
-            { t: ' and ' },
-            { t: '2 cases of water', hl: 2 },
-            { t: '. Same address as always. Thanks, Andreea' }
-          ],
-          lines: [
-            { sku: 'Pepsi 2L ×6', qty: 20, unit: '€13.80', total: '€276.00', stock: 'in stock' },
-            { sku: 'Lays Sare 140g ×20', qty: 10, unit: '€24.00', total: '€240.00', stock: 'in stock' },
-            {
-              ambiguous: true,
-              ask: 'Which water? Both ordered before.',
-              options: [
-                { label: 'Borsec 0.5L ×12', sku: 'Borsec 0.5L ×12', qty: 2, unit: '€7.20', total: '€14.40', stock: 'in stock' },
-                { label: 'Aqua Carpatica 2L ×6', sku: 'Aqua Carpatica 2L ×6', qty: 2, unit: '€10.20', total: '€20.40', stock: 'in stock' }
-              ]
-            }
-          ],
-          so: 'SO-48221',
-          sentNote: 'Confirmation sent to the customer · email · 08:53'
-        },
-        {
-          id: 'wa',
-          kind: 'WHATSAPP',
-          from: 'Boutique HoReCa Someș',
-          title: 'hey put me 20 pepsi 2l…',
-          time: '08:57',
-          segs: [
-            { t: 'hey put me ' },
-            { t: '20 pepsi 2l', hl: 0 },
-            { t: ', ' },
-            { t: '10 borsec 0.5', hl: 1 },
-            { t: ' and ' },
-            { t: 'the usual beer', hl: 2 },
-            { t: ', thx' }
-          ],
-          lines: [
-            { sku: 'Pepsi 2L ×6', qty: 20, unit: '€13.80', total: '€276.00', stock: 'in stock' },
-            { sku: 'Borsec 0.5L ×12', qty: 10, unit: '€7.20', total: '€72.00', stock: 'in stock' },
-            { sku: 'Ursus Premium ×24', qty: 3, unit: '€26.40', total: '€79.20', stock: 'in stock', tag: 'from last 6 orders' }
-          ],
-          so: 'SO-48222',
-          sentNote: 'Confirmation sent to the customer · WhatsApp · 09:02'
-        },
-        {
-          id: 'pdf',
-          kind: 'PDF',
-          from: 'Metro Cluj',
-          title: 'PO-2291.pdf',
-          time: '09:04',
-          pdfNote: 'Purchase order table, read row by row:',
-          segs: [],
-          lines: [
-            { sku: 'Borsec 0.5L ×12', qty: 24, unit: '€6.90', total: '€165.60', stock: 'in stock' },
-            { sku: 'Aqua Carpatica 2L ×6', qty: 12, unit: '€9.80', total: '€117.60', stock: 'in stock' },
-            { sku: 'Ursus Premium ×24', qty: 10, unit: '€25.20', total: '€252.00', stock: 'in stock' },
-            { sku: 'Margarină Unirea ×40', qty: 6, unit: '€58.00', total: '€348.00', stock: 'in stock' }
-          ],
-          so: 'SO-48223',
-          sentNote: 'Confirmation sent to the customer · email · 09:07'
-        }
-      ],
-      confirmLabel: 'Confirm and write to ' + ERP_EN,
-      written: 'Written to ' + ERP_EN + ' · '
-    },
+      ask: {
+        label: 'Ask Ekron, an example with sample data',
+        send: 'Send',
+        examples: 'Examples with sample data',
+        pause: 'Pause the examples',
+        play: 'Play the examples',
+        rhythmLabel: 'Ordered {full} weeks, smaller {half}, none {none}',
+        legend: { full: 'Ordered', half: 'Smaller than usual', none: 'No order' },
+        items: [
+          {
+            question: 'Turn the email from Bistro 21 into an order for Thursday.',
+            answer: 'Bistro 21 asked for 3 products. Prices are from their price list, and every line is in stock.', /* placeholder */
+            kind: 'table',
+            cols: ['Product', 'Qty', 'Total'], /* placeholder */
+            rows: [ /* placeholder */
+              ['Mozzarella 2lb', '12', '$151.80'],
+              ['Tomato passata 4lb, 6 pack', '4', '$69.40'],
+              ['Olive oil 1qt, 6 pack', '2', '$87.60'],
+            ],
+            decision: 'Creates sales order SO-18422 in NetSuite as Ana Popescu. You can undo it until 18:00.',
+            quiet: 'Edit lines',
+            primary: 'Approve and create order',
+          },
+          {
+            question: 'Which customers are ordering less this month? Draft them an offer.',
+            answer: '6 customers ordered less than usual in the last 4 weeks. Each offer is for what they stopped buying.', /* placeholder */
+            kind: 'rhythm',
+            cols: ['Customer', 'Last 8 weeks', 'Offer'], /* placeholder */
+            rows: [ /* placeholder */
+              ['Green Basket', 'FFFFHHNN', '5% off olive oil'],
+              ['La Strada', 'FFHFHNHN', 'Mozzarella, 12 for 11'],
+              ['Corner Market', 'FFFHNHNN', 'Free delivery on Friday'],
+            ],
+            decision: 'Approving sends 6 offers on WhatsApp and email as Carlos Reyes.',
+            quiet: 'See all 6',
+            primary: 'Approve and send',
+          },
+          {
+            question: 'What did each rep bring in this week, per visit?',
+            answer: 'This week 4 reps made 61 visits and brought in $59,580.', /* placeholder */
+            kind: 'table',
+            cols: ['Rep', 'Visits', 'Per visit'],
+            rows: [ /* placeholder */
+              ['Ana Popescu', '18', '$1,240'],
+              ['Victor Lungu', '14', '$1,010'],
+              ['Ioana Marin', '16', '$860'],
+              ['Mihai Stan', '13', '$720'],
+            ],
+            decision: 'I can send this to Dan Marin every Friday at 16:00.',
+            quiet: 'Change the day',
+            primary: 'Send every Friday',
+          },
+        ],
+      },
 
-    /* M2 — churn and reorder. 7 rows, 2 flags. */
-    m2: {
-      cols: { name: 'Customer', usual: 'Usual/wk', trend: 'Last 8 wks', status: 'Status' },
-      onPattern: 'on pattern',
-      caption: 'You set the rule once: who, when, what offer. Ekron sends on the rule and shows you every message here.',
-      hint: 'Click a flagged row to see the message Ekron drafted.',
-      rows: [
-        { name: 'Magazin Aurora', usual: '€1,310', spark: [1240, 1350, 1180, 1420, 1290, 1330, 1310, 1360] },
-        { name: 'Metro Cluj', usual: '€2,480', spark: [2300, 2520, 2410, 2600, 2380, 2450, 2510, 2480] },
-        { name: 'Market Dorobanți', usual: '€760', spark: [720, 780, 690, 810, 740, 770, 760, 750] },
-        {
-          name: 'La Doi Pași Gheorgheni', usual: '€520',
-          spark: [540, 560, 510, 530, 490, 410, 360, 320],
-          flag: '38% below usual',
-          draft: {
-            channel: 'whatsapp',
-            text: 'You usually take 20 cases of Pepsi 2L around now. This week it’s €0.30 a case less, until Friday.',
-            timeline: ['Sent 09:14', 'Opened 09:31', 'Replied “put me 20”', 'Order read', 'Written to ' + ERP_EN + ' · SO-48230']
-          }
-        },
-        {
-          name: 'Profi Mănăștur', usual: '€880',
-          spark: [860, 910, 840, 890, 870, 900, 880, 120],
-          flag: 'due to reorder, day 12 of 9',
-          draft: {
-            channel: 'email',
-            text: 'It’s day 12 since your last order; you usually reorder every 9. Your usual basket is ready: 12 × Borsec 0.5L ×12, 6 × Lays Sare 140g ×20. Reply yes and it ships tomorrow.',
-            timeline: ['Sent 09:16', 'Opened 09:40', 'Replied “yes, send it”', 'Order read', 'Written to ' + ERP_EN + ' · SO-48231']
-          }
-        },
-        { name: 'Hostel Nord', usual: '€340', spark: [320, 350, 310, 360, 330, 340, 350, 330] },
-        { name: 'Boutique HoReCa Someș', usual: '€1,240', spark: [1240, 1180, 1310, 980, 760, 520, 410, 380], status: 'offer sent · Mon' }
-      ]
-    },
+      problem: {
+        eyebrow: 'The problem',
+        title: 'Behind the ERP, every process still runs by hand.',
+        lead: 'Orders arrive by email, WhatsApp and phone, and someone retypes them. The questions that matter take a week of spreadsheets. Customers drift away before anyone notices.',
+        facts: [
+          { label: 'An order typed by hand', figure: '9 minutes', line: 'Read the message, find the customer, check prices and stock, key in every line.' },
+          { label: 'The same order with Ekron', figure: 'Under 1 minute', line: 'Drafted, checked against the price list and waiting for one click.' },
+          { label: 'From revisits and outreach', figure: '12% more revenue', line: 'When reps know who to visit and what to sell, before customers drift away.' },
+        ],
+      },
 
-    /* M3 — RFQs. */
-    m3: {
-      emailFrom: 'Metro Cluj',
-      emailTitle: 'Request for quote',
-      emailBody: 'Send me your best price for 40 cases Pepsi 2L and 60 cases Aqua Carpatica 2L, delivery next week.',
-      note: 'List price, stock and margin floor come from ' + ERP_EN + '.',
-      cols: ['Line', 'List', 'Stock', 'Quote', 'Margin'],
-      lines: [
-        { sku: 'Pepsi 2L ×6', qty: 40, list: '€13.20', stock: '210 ✓', price: 12.60, cost: 10.84, floor: 0.11, marginLabel: '14%' },
-        { sku: 'Aqua Carpatica 2L ×6', qty: 60, list: '€9.80', stock: '340 ✓', price: 9.10, cost: 8.10, floor: 0.11, marginLabel: 'at floor, 11%', atFloor: true }
-      ],
-      belowFloor: 'below floor',
-      adjustHint: 'Type a new price for the Aqua Carpatica line. The margin recomputes as you type.',
-      sendQuote: 'Send quote',
-      sent: 'Quote sent · if they accept, it becomes an order in ' + ERP_EN + ' without re-typing.'
-    },
+      how: {
+        eyebrow: 'How it works',
+        title: 'One brain that knows the whole business. Arms that do the work.',
+        lead: 'Ekron connects to where work arrives, builds a live memory of your customers, prices and history, and puts agents on the jobs your team does by hand.',
+        aria: 'Email, WhatsApp, phone and voice notes, PDFs and documents, and your ERP all feed one company memory, where every message is linked to its customer, order, price and invoice. From that memory, agents run the order desk, customer offers, weekly answers, stock forecasting and any job you describe. A person approves, and everything lands back in the ERP.',
+        connects: 'Connects to',
+        remembers: 'Remembers',
+        does: 'Does the work',
+        inputs: ['Email', 'WhatsApp', 'Phone and voice notes', 'PDFs and documents'],
+        erp: 'Your ERP',
+        memoryTitle: 'Company memory',
+        memoryLine: 'Every message linked to its customer, order, price and invoice',
+        agents: ['Order desk', 'Customer offers', 'Weekly answers', 'Stock forecasting'],
+        open: 'Any job you describe',
+        approve: 'A person approves. Everything lands back in the ERP.',
+      },
 
-    /* M4 — reps in the field. */
-    m4: {
-      title: 'Today · Radu Ionescu · 9 stops',
-      ranked: 'Ranked by what the visit is worth',
-      bring: 'Bring up',
-      collect: 'Collect',
-      tapHint: 'Tap a stop to open it.',
-      holdHint: 'Press and hold to speak the order. Simulated here.',
-      micLabel: 'Hold to speak',
-      back: 'Back to the list',
-      stops: [
-        {
-          name: 'Market Dorobanți',
-          reason: '2 invoices, 41 days overdue, €2,140',
-          reasonTone: 'neg',
-          collectNote: 'Collect: €2,140 · 2 invoices · 41 days',
-          bring: [
-            { sku: 'Margarină Unirea ×40', why: 'new price from Monday, they buy it monthly' },
-            { sku: 'Lays Sare 140g ×20', why: 'sells well at stores this size' }
-          ]
-        },
-        {
-          name: 'La Doi Pași Gheorgheni',
-          reason: '38% below usual',
-          reasonTone: 'neg',
-          collectNote: '',
-          bring: [
-            { sku: 'Pepsi 2L ×6', why: '€0.30 a case less until Friday' },
-            { sku: 'Ursus Premium ×24', why: 'in their usual basket, missing from the last 2 orders' }
-          ]
-        },
-        {
-          name: 'Profi Mănăștur',
-          reason: 'due to reorder, day 12 of 9',
-          reasonTone: 'neg',
-          collectNote: '',
-          bring: [
-            { sku: 'Borsec 0.5L ×12', why: 'their usual, 12 cases' },
-            { sku: 'Aqua Carpatica 2L ×6', why: 'back in stock this week' }
-          ]
-        }
-      ],
-      transcript: 'twenty pepsi two liter, ten borsec small, and add the new energy drink, five',
-      voiceLines: [
-        { sku: 'Pepsi 2L ×6', qty: 20, unit: '€13.80', total: '€276.00' },
-        { sku: 'Borsec 0.5L ×12', qty: 10, unit: '€7.20', total: '€72.00' },
-        { sku: 'Energy drink 250ml ×24', qty: 5, unit: '€31.20', total: '€156.00', tag: 'new SKU' }
-      ],
-      confirmLabel: 'Confirm and write to ' + ERP_EN,
-      done: 'Written to ' + ERP_EN + ' · SO-48234'
-    },
+      team: {
+        eyebrow: 'Your AI employees',
+        title: 'Brief them in plain words. They start the same day.',
+        lead: 'Start with the three jobs most distributors hand over first. Then describe any other job and Ekron sets up an agent for it.',
+        cards: [
+          { glyph: 'phone-message', title: 'Order desk', body: 'Reads every email, WhatsApp, voice note and PDF, quotes from your price lists and drafts the order in your ERP.' },
+          { glyph: 'layers', title: 'Data analyst', body: 'Answers the hard questions every Friday, forecasts stock and flags what needs a decision.' },
+          { glyph: 'price-tag', title: 'Marketer', body: 'Spots customers ordering less, sends reorder reminders and offers, and tells reps where to go next.' },
+          { glyph: 'agent', title: 'Any job you describe', body: '“Every Friday, find who didn’t order and email them an offer.” One sentence becomes an agent.' },
+        ],
+        next: 'Next on the team: dispatch, customer support and a supplier agent.',
+      },
 
-    /* M5 — dispatch. */
-    m5: {
-      readyHead: '31 orders ready',
-      readySub: 'this morning, from email, WhatsApp, PDF and reps',
-      orders: ['Magazin Aurora · €1,076.00', 'Metro Cluj · €883.20', 'Boutique HoReCa Someș · €427.20', 'Profi Mănăștur · €214.80', 'La Doi Pași Gheorgheni · €276.00', '+ 26 more'],
-      vans: [
-        { name: 'Van 1', stops: '23 stops', km: '142 km', back: 'back 16:10' },
-        { name: 'Van 2', stops: '8 stops', km: '61 km', back: 'back 16:30' }
-      ],
-      mapNote: 'Abstract map · sample stops',
-      driverHead: 'Van 2 · driver view',
-      driverStops: [
-        { n: '01', name: 'Market Dorobanți', addr: 'Str. Dorobanților 18', unload: '4 cases', collect: 'collect €2,140' },
-        { n: '02', name: 'Profi Mănăștur', addr: 'Str. Mănăștur 102', unload: '18 cases', collect: 'collect €480' },
-        { n: '03', name: 'La Doi Pași Gheorgheni', addr: 'Str. Unirii 4', unload: '20 cases', collect: '' },
-        { n: '04', name: 'Hostel Nord', addr: 'Str. Gării 22', unload: '6 cases', collect: '' }
-      ],
-      sendLabel: 'Send to drivers',
-      done: 'Sent · both drivers have the stop order and the collections notes.'
-    },
+      work: {
+        eyebrow: 'Watch an agent work',
+        title: 'Every step written down. Every write approved.',
+        lead: 'Each AI employee keeps a log you can read, and stops for a person before anything reaches your ERP or your customers.',
+        tabsLabel: 'Agents at work',
+        today: 'Today, sample data',
+        demo: 'See it in the live demo',
+        panels: [
+          {
+            tab: 'Orders from any channel',
+            agent: 'Order desk',
+            bullets: [ /* placeholder */
+              'Reads email, WhatsApp, voice notes and PDFs',
+              'Prices every line from the customer\'s own price list',
+              'Drafts the order in your ERP and waits for a yes',
+            ],
+            rows: [
+              { time: '07:42', icon: 'mail', title: 'Email from Bistro 21', line: 'Mozzarella, passata and olive oil for Thursday', tag: 'Read', tone: 'neutral' },
+              { time: '07:42', icon: 'file-text', title: 'Matched 3 lines to their price list', line: 'Asked whether 4 means cases or packs of passata', tag: '1 question', tone: 'attention' },
+              { time: '07:43', icon: 'send', title: 'Quote sent to Bistro 21 as a link', line: '$308.80, delivered Thursday before 11:00', tag: 'Sent', tone: 'neutral' },
+              { time: '08:05', icon: 'message-circle', title: 'Bistro 21 confirmed on WhatsApp', line: 'Marco: 4 cases, and the rest as quoted', tag: 'Confirmed', tone: 'positive' },
+              { time: '08:06', icon: 'circle-alert', title: 'Sales order SO-18422 drafted', line: 'Waiting for Ana to approve it in NetSuite', tag: 'To approve', tone: 'attention' },
+              { time: '08:11', icon: 'circle-check', title: 'Ana approved. Order and invoice in the ERP', line: 'SO-18422 and invoice INV-20931, created as Ana Popescu', tag: 'In ERP', tone: 'positive' },
+            ],
+          },
+          { /* placeholder: the whole panel */
+            tab: 'Customers who order less',
+            agent: 'Marketer',
+            bullets: [
+              'Compares each customer with their usual ordering rhythm',
+              'Drafts an offer for what they stopped buying',
+              'Sends only after a person approves',
+            ],
+            rows: [
+              { time: '07:00', icon: 'trending-down', title: '6 customers ordering less', line: 'Compared with their usual last 8 weeks', tag: 'Found', tone: 'neutral' },
+              { time: '07:01', icon: 'package', title: 'Green Basket stopped buying olive oil', line: 'Last ordered 3 weeks ago, usually every week', tag: 'Dropped', tone: 'attention' },
+              { time: '07:03', icon: 'file-text', title: 'Drafted 6 offers', line: 'Each one for what that customer stopped buying', tag: 'To approve', tone: 'attention' },
+              { time: '09:15', icon: 'send', title: 'Carlos approved 6 offers', line: 'Sent on WhatsApp and email as Carlos Reyes', tag: 'Sent', tone: 'positive' },
+              { time: '11:40', icon: 'message-circle', title: 'La Strada said yes to the mozzarella', line: 'Order drafted for Thursday', tag: 'Reordered', tone: 'positive' },
+              { time: '12:00', icon: 'bell', title: 'Reps told where to go next', line: 'Corner Market and Fresh Point added to Thursday\'s visits', tag: 'Planned', tone: 'neutral' },
+            ],
+          },
+          { /* placeholder: the whole panel */
+            tab: 'Answers every Friday',
+            agent: 'Data analyst',
+            bullets: [
+              'Answers in plain words, with the numbers behind them',
+              'Forecasts stock from what customers actually order',
+              'Sends the same report every week, on the day you pick',
+            ],
+            rows: [
+              { time: '15:00', icon: 'file-text', title: 'Read this week\'s orders and visits', line: 'From NetSuite and the reps\' visit notes', tag: 'Read', tone: 'neutral' },
+              { time: '15:02', icon: 'chart-column', title: 'Revenue per visit, per rep', line: 'Ana leads with $1,240 a visit', tag: 'Done', tone: 'positive' },
+              { time: '15:04', icon: 'package', title: 'Stock forecast for next week', line: 'Mozzarella runs out on Tuesday at this pace', tag: 'Runs out', tone: 'attention' },
+              { time: '15:05', icon: 'circle-alert', title: '2 decisions for Dan', line: 'Reorder mozzarella, and a price increase from Lacto Sud', tag: 'To decide', tone: 'attention' },
+              { time: '16:00', icon: 'send', title: 'Friday report sent to Dan Marin', line: 'By email, as every Friday at 16:00', tag: 'Sent', tone: 'positive' },
+            ],
+          },
+        ],
+      },
 
-    /* M6 — alerts. */
-    m6: {
-      alertsHead: '#alerts',
-      eodHead: '#end-of-day',
-      caption: 'Agents don’t talk to each other. When something needs a person, the agent tells that person.',
-      posts: [
-        {
-          agent: 'Margin agent',
-          time: '07:20',
-          text: 'Margarină Unirea ×40 sold below cost on 3 orders this week (Metro Cluj, manual price). Cost went up 6% on the 2nd, the price list didn’t.',
-          suggest: 'Suggest: update tier 2 to €61.50.',
-          did: 'Updated · tier 2 price list · €61.50 from tomorrow.',
-          ignored: 'Ignored · won’t flag this SKU again this week.'
-        },
-        {
-          agent: 'Stock agent',
-          time: '07:35',
-          text: 'Borsec 0.5L ×12 runs out Thursday at current route demand: 32 cases left, Magazin Aurora’s order takes all 32.',
-          suggest: 'Suggest: purchase order for 120 cases, delivery Wednesday.',
-          did: 'Draft PO-1180 created · waiting for your confirm.',
-          ignored: 'Ignored · will flag again if Thursday’s orders grow.'
-        },
-        {
-          agent: 'Collections agent',
-          time: '08:05',
-          text: 'Market Dorobanți placed a €480 order this morning while €2,140 is 41 days overdue.',
-          suggest: 'Suggest: hold the order until a payment date is set, and add it to Radu’s visit today.',
-          did: 'Held · on Radu’s visit list · the order releases on your yes.',
-          ignored: 'Released · the order ships on today’s route.'
-        }
-      ],
-      eod: [
-        'Radu: 9 visits, 7 orders, €3,120 collected',
-        'Elena: 7 visits, 5 orders, €1,980 collected',
-        'Van 1: 23 stops delivered, 2 returns picked up',
-        'Van 2: 8 stops delivered, back 16:20'
-      ]
-    }
+      control: {
+        eyebrow: 'Control',
+        title: 'Your team stays in charge.',
+        lead: 'Ekron works like a careful new hire: it shows its work, asks before it acts and only sees what its job needs.',
+        cards: [
+          { icon: 'shield-check', title: 'Nothing written without a yes', body: 'Every write says what it will do, where and as whom, and waits for a person.' },
+          { icon: 'list-checks', title: 'A log of every step', body: 'What the agent read, what it decided and who approved it, kept for every order.' },
+          { icon: 'lock', title: 'Each agent sees only its job', body: 'Permissions per role, set the same way you set them for people on your team.' },
+          { icon: 'server', title: 'Cloud or on-premise', body: 'With an on-premise ERP, a small connector runs next to your database. Nothing is opened to the internet.' },
+        ],
+      },
+
+      pilot: {
+        eyebrow: 'How you start',
+        title: 'A free 30 day pilot, on your own orders.',
+        lead: 'No migration and no contract to lock you in. Your ERP and your team\'s routine stay exactly as they are.',
+        steps: [
+          { n: '01', title: 'We connect', body: 'Your inbox, WhatsApp and ERP, read only at first. Ekron builds its memory of your customers and prices.' },
+          { n: '02', title: 'Agents work beside your team', body: 'They draft every order, offer and answer, and your team compares them with their own work.' },
+          { n: '03', title: 'You hand over the jobs', body: 'Pick what Ekron does from now on. Every write still waits for a person to approve it.' },
+        ],
+        close: 'At the end you get a report on your own business, and you decide.',
+      },
+
+      questions: {
+        title: 'What distributors ask us first.',
+        items: [
+          { q: 'Do we have to change our ERP?', a: 'No. Ekron works on top of the ERP you run today. It reads from it and writes back through it, so your team keeps the system it knows.' },
+          { q: 'Which ERPs does it work with?', a: 'Cloud or on-premise, a global suite or a local one, and spreadsheets if that is what you run. If it has an API, a database or an export, Ekron can connect to it.' },
+          { q: 'Can Ekron change anything without us?', a: 'No. Every change is shown before it is written, the button says exactly what will happen, and a person approves it. You decide who on your team may approve what.' },
+          { q: 'Does it replace our people?', a: 'No. It takes the retyping, the chasing and the weekly spreadsheets off their desks. Reps cover more customers, and what your best people know stays when someone leaves.' },
+          { q: 'What happens to our data?', a: 'Ekron reads what it needs from your ERP, your messages and your documents, and writes back only what a person approves. With an on-premise ERP, a small connector runs next to your database.' },
+          { q: 'How does the pilot work?', a: '30 days on your own orders, free and with no lock-in contract. We connect, the agents work beside your team, and you decide at the end.' },
+        ],
+      },
+
+      contact: {
+        title: 'See it on your own orders.',
+        lead: 'Book 30 minutes with Armin. We look at how orders reach you today and show you the agents on your kind of work.',
+        book: 'Book a demo',
+        try: 'Try the live demo',
+        write: 'Or write to',
+      },
+
+      footer: {
+        label: 'Footer',
+        live: 'Live demo',
+        book: 'Book a demo',
+        questions: 'Questions',
+        copyright: '© 2026 Ekron',
+      },
+    },
   };
 
   /* ------------------------------------------------------------------ RO */
 
   var ro = {
-    erp: ERP_RO,
+    lang: 'ro',
+    path: '/ro/',
+    links: { book: BOOK, try: TRY, email: EMAIL },
 
     ui: {
-      nav: { optimizer: 'Optimizer', erp: 'Ekron ERP', demo: 'Demo live', cta: 'Programăm un demo' },
+      meta: {
+        title: 'Ekron: angajați AI pentru distribuitorii en-gros',
+        description: 'Ekron se conectează la emailul, WhatsApp-ul, telefonul și ERP-ul tău, iar agenții lui preiau comenzi, urmăresc clienții și răspund la întrebările grele. Un om aprobă fiecare scriere. Pilot gratuit de 30 de zile.',
+        ogAlt: 'Ekron: angajați AI în fluxurile pe care le ai deja. Tu aprobi.',
+      },
+      skip: 'Sari la conținut',
+      nav: {
+        label: 'Principal',
+        home: 'Ekron, pagina principală',
+        how: 'Cum funcționează',
+        team: 'Angajați AI',
+        control: 'Control',
+        pilot: 'Pilot',
+        questions: 'Întrebări',
+        live: 'Demo live',
+        book: 'Programează un demo',
+      },
+
       hero: {
-        eyebrow: 'Ekron Optimizer, pentru ERP-ul pe care îl ai deja',
-        h1a: 'Păstrezi ERP-ul.',
-        h1b: 'Munca din jurul lui se face singură.',
-        sub: 'Ekron citește comenzile din email și WhatsApp și le scrie în ERP-ul tău. Urmărește clienții înainte să se oprească din comandat, calculează oferte la cererile de preț, planifică ziua agenților și șoferilor și te anunță când ceva nu e în regulă. Întreabă înainte să scrie.',
-        ctaDemo: 'Programăm un demo',
-        ctaSee: 'Vezi cum lucrează'
+        eyebrow: 'Operațiuni cu AI pentru distribuitorii en-gros',
+        h1: 'Angajați AI în fluxurile de lucru pe care le ai deja.',
+        h1em: 'Tu aprobi.',
+        lead: 'Ekron se conectează la emailul, WhatsApp-ul, telefonul și ERP-ul tău. Agenții lui preiau comenzi, urmăresc clienții și răspund la întrebările care durau o săptămână. Nimic nu ajunge în ERP până nu spune un om da.',
+        book: 'Programează un demo',
+        try: 'Încearcă demo-ul live',
+        note: 'Pilot gratuit de 30 de zile, pe comenzile tale. Fără migrare, iar echipa ta păstrează ERP-ul pe care îl știe.',
       },
-      duo: {
-        aTitle: 'Ekron Optimizer',
-        aSub: 'Îți păstrează ERP-ul și face munca din jurul lui. Vezi cum lucrează',
-        bTitle: 'Ekron ERP',
-        bSub: 'Înlocuiește tot sistemul. Un distribuitor rulează deja pe el'
+
+      ask: {
+        label: 'Întreabă Ekron, un exemplu cu date de probă',
+        send: 'Trimite',
+        examples: 'Exemple cu date de probă',
+        pause: 'Oprește exemplele',
+        play: 'Pornește exemplele',
+        rhythmLabel: 'A comandat {full} săptămâni, mai puțin {half}, deloc {none}',
+        legend: { full: 'A comandat', half: 'Mai puțin decât de obicei', none: 'Fără comandă' },
+        items: [
+          {
+            question: 'Transformă emailul de la Bistro 21 într-o comandă pentru joi.',
+            answer: 'Bistro 21 a cerut 3 produse. Prețurile sunt din lista lor de prețuri și toate liniile sunt pe stoc.',
+            kind: 'table',
+            cols: ['Produs', 'Cant.', 'Total'],
+            rows: [
+              ['Mozzarella 2lb', '12', '$151.80'],
+              ['Pasată de roșii 4lb, bax 6', '4', '$69.40'],
+              ['Ulei de măsline 1qt, bax 6', '2', '$87.60'],
+            ],
+            decision: 'Creează comanda de vânzare SO-18422 în NetSuite ca Ana Popescu. O poți anula până la 18:00.',
+            quiet: 'Modifică liniile',
+            primary: 'Aprobă și creează comanda',
+          },
+          {
+            question: 'Ce clienți comandă mai puțin luna asta? Pregătește-le o ofertă.',
+            answer: '6 clienți au comandat mai puțin decât de obicei în ultimele 4 săptămâni. Fiecare ofertă e pentru ce au încetat să cumpere.',
+            kind: 'rhythm',
+            cols: ['Client', 'Ultimele 8 săptămâni', 'Ofertă'],
+            rows: [
+              ['Green Basket', 'FFFFHHNN', '5% reducere la ulei de măsline'],
+              ['La Strada', 'FFHFHNHN', 'Mozzarella, 12 la preț de 11'],
+              ['Corner Market', 'FFFHNHNN', 'Livrare gratuită vineri'],
+            ],
+            decision: 'Dacă aprobi, trimite 6 oferte pe WhatsApp și email ca Carlos Reyes.',
+            quiet: 'Vezi toate 6',
+            primary: 'Aprobă și trimite',
+          },
+          {
+            question: 'Cât a adus fiecare agent de vânzări săptămâna asta, pe vizită?',
+            answer: 'Săptămâna asta 4 agenți au făcut 61 de vizite și au adus $59,580.',
+            kind: 'table',
+            cols: ['Agent', 'Vizite', 'Pe vizită'],
+            rows: [
+              ['Ana Popescu', '18', '$1,240'],
+              ['Victor Lungu', '14', '$1,010'],
+              ['Ioana Marin', '16', '$860'],
+              ['Mihai Stan', '13', '$720'],
+            ],
+            decision: 'Pot să-i trimit asta lui Dan Marin în fiecare vineri la 16:00.',
+            quiet: 'Schimbă ziua',
+            primary: 'Trimite în fiecare vineri',
+          },
+        ],
       },
-      painClose: 'Construit cu un distribuitor, pe datele unui distribuitor. Știe deja ce e o rută, un retur și un rabat.',
-      see: {
-        eyebrow: '◆ Vezi cum lucrează',
-        h2: 'Un inbox, un chat, ERP-ul tău dedesubt.',
-        lead: 'Fiecare modul de mai jos e o demonstrație pas cu pas, pe date de probă. Intră în ele.',
-        tabs: ['Inbox → ERP', 'Clienți în risc', 'Cereri de preț', 'Agenții pe teren', 'Livrări', 'Alerte']
+
+      problem: {
+        eyebrow: 'Problema',
+        title: 'În spatele ERP-ului, fiecare proces încă merge de mână.',
+        lead: 'Comenzile vin pe email, WhatsApp și telefon, iar cineva le tastează din nou. Întrebările care contează cer o săptămână de tabele. Clienții pleacă înainte să observe cineva.',
+        facts: [
+          { label: 'O comandă tastată de mână', figure: '9 minute', line: 'Citești mesajul, găsești clientul, verifici prețurile și stocul, introduci fiecare linie.' },
+          { label: 'Aceeași comandă cu Ekron', figure: 'Sub 1 minut', line: 'Pregătită, verificată cu lista de prețuri și gata pentru un singur clic.' },
+          { label: 'Din revizite și contactări', figure: '12% mai multe venituri', line: 'Când agenții știu pe cine să viziteze și ce să vândă, înainte să plece clienții.' },
+        ],
       },
-      works: {
-        eyebrow: '◆ Merge cu ERP-ul pe care îl ai',
-        h2: 'Nimic de înlocuit. Nimic de retastat.',
+
+      how: {
+        eyebrow: 'Cum funcționează',
+        title: 'Un creier care știe toată afacerea. Brațe care fac munca.',
+        lead: 'Ekron se conectează acolo unde vine munca, construiește o memorie vie a clienților, prețurilor și istoricului tău și pune agenți pe treburile pe care echipa le face de mână.',
+        aria: 'Emailul, WhatsApp-ul, telefonul și notele vocale, PDF-urile și documentele, plus ERP-ul tău alimentează o singură memorie a companiei, unde fiecare mesaj e legat de clientul, comanda, prețul și factura lui. Din memoria asta, agenții se ocupă de comenzi, oferte pentru clienți, răspunsuri săptămânale, prognoza stocului și orice treabă descrii. Un om aprobă și totul ajunge înapoi în ERP.',
+        connects: 'Se conectează la',
+        remembers: 'Ține minte',
+        does: 'Face munca',
+        inputs: ['Email', 'WhatsApp', 'Telefon și note vocale', 'PDF-uri și documente'],
+        erp: 'ERP-ul tău',
+        memoryTitle: 'Memoria companiei',
+        memoryLine: 'Fiecare mesaj legat de clientul, comanda, prețul și factura lui',
+        agents: ['Preluare comenzi', 'Oferte pentru clienți', 'Răspunsuri săptămânale', 'Prognoza stocului'],
+        open: 'Orice treabă descrii',
+        approve: 'Un om aprobă. Totul ajunge înapoi în ERP.',
+      },
+
+      team: {
+        eyebrow: 'Angajații tăi AI',
+        title: 'Le explici în cuvinte simple. Încep în aceeași zi.',
+        lead: 'Începe cu cele trei treburi pe care majoritatea distribuitorilor le predau primele. Apoi descrie orice altă treabă și Ekron îi pregătește un agent.',
         cards: [
-          { title: 'ERP în cloud', body: 'Se conectează prin API-ul ERP-ului.', note: 'WinMentor, Charisma, SAP Business One, Senior ERP și alte sisteme pe care distribuitorii le au deja.' },
-          { title: 'ERP on-premise', body: 'Un conector Docker rulează pe serverul tău, lângă baza de date a ERP-ului. Pleacă din clădire doar ce e nevoie pentru fiecare sarcină, criptat.', note: '' },
-          { title: 'Încă fără ERP', body: 'Rulează pe un spreadsheet. Același inbox, aceleași agente, aceleași reguli. Treci pe un ERP când îl depășești.', note: '' }
-        ]
+          { glyph: 'phone-message', title: 'Preluare comenzi', body: 'Citește fiecare email, mesaj WhatsApp, notă vocală și PDF, ofertează din listele tale de prețuri și pregătește comanda în ERP.' },
+          { glyph: 'layers', title: 'Analist de date', body: 'Răspunde vinerea la întrebările grele, prognozează stocul și semnalează ce cere o decizie.' },
+          { glyph: 'price-tag', title: 'Marketer', body: 'Observă clienții care comandă mai puțin, trimite mementouri și oferte și le spune agenților unde să meargă.' },
+          { glyph: 'agent', title: 'Orice treabă descrii', body: '„În fiecare vineri, găsește cine n-a comandat și trimite-le o ofertă pe email.” O propoziție devine un agent.' },
+        ],
+        next: 'Urmează în echipă: dispecerat, suport pentru clienți și un agent pentru furnizori.',
       },
-      ways: {
-        eyebrow: '◆ Două feluri de a folosi Ekron',
-        h2: 'Începi deasupra. Înlocuiești când ești pregătit.',
-        cols: ['CAPABILITATE', 'Optimizer', 'Ekron ERP'],
-        rows: [
-          ['ERP-ul tău actual', 'rămâne', 'înlocuit, la data aleasă de tine'],
-          ['Comenzi din email, WhatsApp, PDF, voce', 'da', 'da'],
-          ['Mesaje de reactivare și recomandă', 'da', 'da'],
-          ['Oferte la cereri de preț', 'da', 'da'],
-          ['Lista de vizite și încasări pentru agenți', 'da', 'da'],
-          ['Rute pentru șoferi', 'da', 'da'],
-          ['Stoc, prețuri, facturare, comisioane', 'citite din ERP-ul tău', 'native'],
-          ['Raportare', 'peste datele tale', '72 de rapoarte incluse'],
-          ['Migrare', 'niciuna', 'istoricul complet, verificat întâi de tine'],
-          ['Timp până la prima comandă scrisă', 'sub o săptămână', 'după migrarea verificată de tine']
-        ]
+
+      work: {
+        eyebrow: 'Vezi un agent la lucru',
+        title: 'Fiecare pas e scris. Fiecare scriere e aprobată.',
+        lead: 'Fiecare angajat AI ține un jurnal pe care îl poți citi și se oprește la un om înainte ca ceva să ajungă în ERP sau la clienți.',
+        tabsLabel: 'Agenți la lucru',
+        today: 'Azi, date de probă',
+        demo: 'Vezi-l în demo-ul live',
+        panels: [
+          {
+            tab: 'Comenzi din orice canal',
+            agent: 'Preluare comenzi',
+            bullets: [
+              'Citește emailuri, mesaje WhatsApp, note vocale și PDF-uri',
+              'Pune prețul pe fiecare linie din lista clientului',
+              'Pregătește comanda în ERP și așteaptă un da',
+            ],
+            rows: [
+              { time: '07:42', icon: 'mail', title: 'Email de la Bistro 21', line: 'Mozzarella, pasată și ulei de măsline pentru joi', tag: 'Citit', tone: 'neutral' },
+              { time: '07:42', icon: 'file-text', title: '3 linii potrivite cu lista lor de prețuri', line: 'A întrebat dacă 4 înseamnă baxuri sau pachete de pasată', tag: 'O întrebare', tone: 'attention' },
+              { time: '07:43', icon: 'send', title: 'Ofertă trimisă la Bistro 21 ca link', line: '$308.80, livrare joi până la 11:00', tag: 'Trimisă', tone: 'neutral' },
+              { time: '08:05', icon: 'message-circle', title: 'Bistro 21 a confirmat pe WhatsApp', line: 'Marco: 4 baxuri, restul cum ați ofertat', tag: 'Confirmată', tone: 'positive' },
+              { time: '08:06', icon: 'circle-alert', title: 'Comanda de vânzare SO-18422 pregătită', line: 'Așteaptă ca Ana s-o aprobe în NetSuite', tag: 'De aprobat', tone: 'attention' },
+              { time: '08:11', icon: 'circle-check', title: 'Ana a aprobat. Comanda și factura sunt în ERP', line: 'SO-18422 și factura INV-20931, create ca Ana Popescu', tag: 'În ERP', tone: 'positive' },
+            ],
+          },
+          {
+            tab: 'Clienți care comandă mai puțin',
+            agent: 'Marketer',
+            bullets: [
+              'Compară fiecare client cu ritmul lui obișnuit de comenzi',
+              'Pregătește o ofertă pentru ce a încetat să cumpere',
+              'Trimite doar după ce aprobă un om',
+            ],
+            rows: [
+              { time: '07:00', icon: 'trending-down', title: '6 clienți comandă mai puțin', line: 'Comparat cu ultimele lor 8 săptămâni obișnuite', tag: 'Găsiți', tone: 'neutral' },
+              { time: '07:01', icon: 'package', title: 'Green Basket nu mai cumpără ulei de măsline', line: 'Ultima comandă acum 3 săptămâni, de obicei săptămânal', tag: 'Oprit', tone: 'attention' },
+              { time: '07:03', icon: 'file-text', title: '6 oferte pregătite', line: 'Fiecare pentru ce a încetat clientul să cumpere', tag: 'De aprobat', tone: 'attention' },
+              { time: '09:15', icon: 'send', title: 'Carlos a aprobat 6 oferte', line: 'Trimise pe WhatsApp și email ca Carlos Reyes', tag: 'Trimise', tone: 'positive' },
+              { time: '11:40', icon: 'message-circle', title: 'La Strada a spus da la mozzarella', line: 'Comandă pregătită pentru joi', tag: 'Recomandat', tone: 'positive' },
+              { time: '12:00', icon: 'bell', title: 'Agenții știu unde să meargă', line: 'Corner Market și Fresh Point adăugate la vizitele de joi', tag: 'Planificat', tone: 'neutral' },
+            ],
+          },
+          {
+            tab: 'Răspunsuri în fiecare vineri',
+            agent: 'Analist de date',
+            bullets: [
+              'Răspunde în cuvinte simple, cu cifrele din spate',
+              'Prognozează stocul din ce comandă de fapt clienții',
+              'Trimite același raport în fiecare săptămână, în ziua aleasă de tine',
+            ],
+            rows: [
+              { time: '15:00', icon: 'file-text', title: 'A citit comenzile și vizitele săptămânii', line: 'Din NetSuite și notele de vizită ale agenților', tag: 'Citit', tone: 'neutral' },
+              { time: '15:02', icon: 'chart-column', title: 'Venit pe vizită, pe agent', line: 'Ana conduce cu $1,240 pe vizită', tag: 'Gata', tone: 'positive' },
+              { time: '15:04', icon: 'package', title: 'Prognoza stocului pentru săptămâna viitoare', line: 'Mozzarella se termină marți în ritmul ăsta', tag: 'Se termină', tone: 'attention' },
+              { time: '15:05', icon: 'circle-alert', title: '2 decizii pentru Dan', line: 'Recomandă mozzarella și o scumpire de la Lacto Sud', tag: 'De decis', tone: 'attention' },
+              { time: '16:00', icon: 'send', title: 'Raportul de vineri trimis lui Dan Marin', line: 'Pe email, ca în fiecare vineri la 16:00', tag: 'Trimis', tone: 'positive' },
+            ],
+          },
+        ],
       },
-      erpSec: {
-        eyebrow: '◆ Ekron ERP',
-        h2: 'Sau înlocuiești tot sistemul.',
-        lead: 'Când vrei un singur sistem care e registrul, nu un strat peste el, Ekron ERP e aceeași echipă și același asistent, conducând totul. Un distribuitor face deja asta, cu vechiul ERP oprit.'
+
+      control: {
+        eyebrow: 'Control',
+        title: 'Echipa ta rămâne la comandă.',
+        lead: 'Ekron lucrează ca un angajat nou și atent: își arată munca, întreabă înainte să acționeze și vede doar ce îi trebuie pentru treaba lui.',
+        cards: [
+          { icon: 'shield-check', title: 'Nimic scris fără un da', body: 'Fiecare scriere spune ce va face, unde și în numele cui, și așteaptă un om.' },
+          { icon: 'list-checks', title: 'Un jurnal al fiecărui pas', body: 'Ce a citit agentul, ce a decis și cine a aprobat, păstrat pentru fiecare comandă.' },
+          { icon: 'lock', title: 'Fiecare agent vede doar treaba lui', body: 'Permisiuni pe rol, setate la fel cum le setezi pentru oamenii din echipă.' },
+          { icon: 'server', title: 'În cloud sau on-premise', body: 'Cu un ERP on-premise, un conector mic rulează lângă baza ta de date. Nimic nu e deschis spre internet.' },
+        ],
       },
-      cta: {
-        h2: 'Vezi Ekron pe cifrele tale.',
-        sub: 'Trimite-ne trei emailuri reale cu comenzi. Ți le arătăm scrise în ERP-ul tău, live, într-un apel de 30 de minute.',
-        fine: 'Datele tale sau ale noastre. Fără slide-uri, doar sistemul.',
-        book: 'Programăm un demo',
-        live: 'Încearcă demo-ul live'
+
+      pilot: {
+        eyebrow: 'Cum începi',
+        title: 'Un pilot gratuit de 30 de zile, pe comenzile tale.',
+        lead: 'Fără migrare și fără contract care să te lege. ERP-ul și rutina echipei tale rămân exact cum sunt.',
+        steps: [
+          { n: '01', title: 'Ne conectăm', body: 'Inboxul, WhatsApp-ul și ERP-ul tău, la început doar în citire. Ekron își construiește memoria clienților și prețurilor tale.' },
+          { n: '02', title: 'Agenții lucrează lângă echipa ta', body: 'Pregătesc fiecare comandă, ofertă și răspuns, iar echipa le compară cu propria muncă.' },
+          { n: '03', title: 'Predai treburile', body: 'Alegi ce face Ekron de acum. Fiecare scriere tot așteaptă aprobarea unui om.' },
+        ],
+        close: 'La final primești un raport despre propria afacere și decizi tu.',
       },
-      footer: 'Ekron Optimizer pentru ERP-ul pe care îl ai și Ekron ERP pentru când ești gata să schimbi. Poți pur și simplu să-l întrebi.',
-      common: {
-        you: 'Tu', ekron: 'Ekron',
-        confirm: 'Confirmă', cancel: 'Renunță', runAgain: 'Rulează din nou',
-        send: 'Trimite', edit: 'Modifică', skip: 'Sari peste', adjust: 'Ajustează',
-        doIt: 'Fă-o', ignore: 'Ignoră',
-        sample: 'Date de probă · demonstrație scriptată',
-        waitNote: 'Îți arată exact ce schimbă și așteaptă da-ul tău.',
-        liveOps: 'OPERAȚIUNI LIVE',
-        ask: 'Întreabă',
-        askPlaceholder: 'Spune-i ce ai nevoie…',
-        cancelled: 'Nimic scris. Alege alt exemplu.'
-      }
-    },
 
-    m0: {
-      fallback: 'Pe asta nu o am în demo. Programează un demo și întreab-o pe cifrele tale.',
-      chips: [
-        {
-          id: 'order',
-          label: 'Adaugă comanda trimisă de Magazin Aurora, trebuie livrată azi',
-          short: 'Adaugă comanda Aurorei',
-          keywords: ['comanda', 'adauga', 'livrat', 'aurora', 'order'],
-          says: 'Am citit-o din emailul lor de la 08:52. 6 linii, toate potrivite. 1 lipsă: Borsec 0.5L ×12, cer 40 de baxuri, 32 pe stoc. Propunere: trimitem 32 acum, 8 joi.',
-          head: 'COMANDĂ ÎN LUCRU · MAGAZIN AURORA · LIVRARE AZI',
-          rows: [
-            { l: '32 × Borsec 0.5L ×12 · €7.20', v: '€230.40', note: '8 vin joi' },
-            { l: '20 × Pepsi 2L ×6 · €13.80', v: '€276.00' },
-            { l: '10 × Lays Sare 140g ×20 · €24.00', v: '€240.00' },
-            { l: '8 × Aqua Carpatica 2L ×6 · €10.20', v: '€81.60' },
-            { l: '5 × Ursus Premium ×24 · €26.40', v: '€132.00' },
-            { l: '2 × Margarină Unirea ×40 · €58.00', v: '€116.00' },
-            { l: 'Total · prețurile Aurorei', v: '€1,076.00', total: true }
-          ],
-          confirmLabel: 'Confirmă și scrie în ' + ERP_RO,
-          done: 'Scris · SO-48213 · Dispeceratul o are pe Duba 2 de azi.'
-        },
-        {
-          id: 'churn',
-          label: 'Cine e pe punctul să nu mai comande?',
-          short: 'Cine e în risc?',
-          keywords: ['opreste', 'risc', 'comande', 'clienti', 'pierdem'],
-          says: '3 clienți sub ritmul lor obișnuit.',
-          head: 'ÎN RISC · SĂPTĂMÂNA ASTA',
-          rows: [
-            { l: 'Boutique HoReCa Someș · de obicei €1,240/săpt., ultimele 3 săpt. €410', v: '−67%', tone: 'neg' },
-            { l: 'La Doi Pași Gheorgheni · comandă tot mai puțin', v: '−38%', tone: 'neg' },
-            { l: 'Profi Mănăștur · de obicei recomandă la 9 zile', v: 'ziua 12', tone: 'neg' }
-          ],
-          confirmLabel: 'Trimite-le oferta de recomandă',
-          done: '3 trimise · 2 WhatsApp, 1 email · răspunsurile apar aici.'
-        },
-        {
-          id: 'inbox',
-          label: 'Ce a adus inboxul azi-dimineață?',
-          short: 'Inboxul de dimineață',
-          keywords: ['inbox', 'dimineata', 'email', 'whatsapp', 'azi'],
-          says: '14 comenzi de la 06:00. 9 pe email, 4 pe WhatsApp, 1 PDF. 13 scrise în ' + ERP_RO + '. 1 așteaptă decizia ta: Metro Cluj a cerut prețul de luna trecută la Margarină Unirea ×40, lista curentă e cu 4% mai sus.',
-          head: 'AȘTEAPTĂ DECIZIA TA · METRO CLUJ',
-          rows: [
-            { l: '6 × Margarină Unirea ×40 · luna trecută €55.80', v: 'acum €58.00' }
-          ],
-          choice: [
-            { label: 'Păstrează prețul curent', done: 'Scris · SO-48219 · la €58.00.' },
-            { label: 'Dă-le prețul de luna trecută', done: 'Scris · SO-48219 · la €55.80.' }
-          ]
-        },
-        {
-          id: 'owed',
-          label: 'Cine ne datorează bani înainte de ruta lui Radu de azi?',
-          short: 'Cine ne datorează azi?',
-          keywords: ['datoreaza', 'restante', 'facturi', 'incasari', 'datorii'],
-          says: '4 clienți de pe rută au facturi deschise.',
-          head: 'SOLDURI DESCHISE · RUTA LUI RADU',
-          rows: [
-            { l: 'Market Dorobanți · 2 facturi · 41 de zile', v: '€2,140', tone: 'neg' },
-            { l: 'Profi Mănăștur · 1 factură · 12 zile', v: '€480' },
-            { l: 'La Doi Pași Gheorgheni · 1 factură · 8 zile', v: '€310' },
-            { l: 'Hostel Nord · 1 factură · 5 zile', v: '€190' }
-          ],
-          confirmLabel: 'Pune-le pe lista lui de vizite',
-          done: 'Adăugat. Le vede înainte de fiecare oprire.'
-        },
-        {
-          id: 'routes',
-          label: 'Planifică rutele de azi',
-          short: 'Planifică rutele',
-          keywords: ['rute', 'ruta', 'planifica', 'soferi', 'duba', 'livrari'],
-          says: '31 de comenzi pregătite. 2 dube. Duba 1: 23 de opriri, 142 km. Duba 2: 8 opriri, 61 km. Amândouă înapoi până la 16:30.',
-          head: 'RUTE · AZI',
-          rows: [
-            { l: 'Duba 1', v: '23 opriri · 142 km' },
-            { l: 'Duba 2', v: '8 opriri · 61 km' }
-          ],
-          confirmLabel: 'Trimite șoferilor',
-          done: 'Trimis · ambii șoferi au ordinea opririlor și notele de încasare.'
-        }
-      ]
-    },
+      questions: {
+        title: 'Ce ne întreabă distribuitorii mai întâi.',
+        items: [
+          { q: 'Trebuie să ne schimbăm ERP-ul?', a: 'Nu. Ekron lucrează peste ERP-ul pe care îl folosești azi. Citește din el și scrie înapoi prin el, așa că echipa păstrează sistemul pe care îl știe.' },
+          { q: 'Cu ce ERP-uri funcționează?', a: 'În cloud sau on-premise, o suită globală sau una locală, și tabele dacă asta folosești. Dacă are un API, o bază de date sau un export, Ekron se poate conecta.' },
+          { q: 'Poate Ekron să schimbe ceva fără noi?', a: 'Nu. Fiecare schimbare e arătată înainte să fie scrisă, butonul spune exact ce se va întâmpla și un om o aprobă. Tu decizi cine din echipă poate aproba ce.' },
+          { q: 'Ne înlocuiește oamenii?', a: 'Nu. Le ia de pe birou tastarea, urmăririle și tabelele săptămânale. Agenții de vânzări acoperă mai mulți clienți, iar ce știu cei mai buni oameni ai tăi rămâne când pleacă cineva.' },
+          { q: 'Ce se întâmplă cu datele noastre?', a: 'Ekron citește ce îi trebuie din ERP, din mesaje și din documente și scrie înapoi doar ce aprobă un om. Cu un ERP on-premise, un conector mic rulează lângă baza ta de date.' },
+          { q: 'Cum funcționează pilotul?', a: '30 de zile pe comenzile tale, gratuit și fără contract care să te lege. Ne conectăm, agenții lucrează lângă echipa ta, iar la final decizi tu.' },
+        ],
+      },
 
-    m1: {
-      inboxTitle: 'Inbox',
-      draftTitle: 'Comandă în lucru',
-      readNote: 'Alege un mesaj. Ekron îl citește și construiește comanda linie cu linie.',
-      items: [
-        {
-          id: 'email',
-          kind: 'EMAIL',
-          from: 'Magazin Aurora',
-          title: 'Comandă pentru joi',
-          time: '08:41',
-          segs: [
-            { t: 'Bună, pentru joi trimiteți vă rog ' },
-            { t: '20 de baxuri Pepsi 2L', hl: 0 },
-            { t: ', ' },
-            { t: '10 Lays sare 140g', hl: 1 },
-            { t: ' și ' },
-            { t: '2 baxuri de apă', hl: 2 },
-            { t: '. Aceeași adresă. Mersi, Andreea' }
-          ],
-          lines: [
-            { sku: 'Pepsi 2L ×6', qty: 20, unit: '€13.80', total: '€276.00', stock: 'pe stoc' },
-            { sku: 'Lays Sare 140g ×20', qty: 10, unit: '€24.00', total: '€240.00', stock: 'pe stoc' },
-            {
-              ambiguous: true,
-              ask: 'Care apă? Au comandat-o pe amândouă.',
-              options: [
-                { label: 'Borsec 0.5L ×12', sku: 'Borsec 0.5L ×12', qty: 2, unit: '€7.20', total: '€14.40', stock: 'pe stoc' },
-                { label: 'Aqua Carpatica 2L ×6', sku: 'Aqua Carpatica 2L ×6', qty: 2, unit: '€10.20', total: '€20.40', stock: 'pe stoc' }
-              ]
-            }
-          ],
-          so: 'SO-48221',
-          sentNote: 'Confirmare trimisă clientului · email · 08:53'
-        },
-        {
-          id: 'wa',
-          kind: 'WHATSAPP',
-          from: 'Boutique HoReCa Someș',
-          title: 'salut, pune-mi 20 pepsi 2l…',
-          time: '08:57',
-          segs: [
-            { t: 'salut, pune-mi ' },
-            { t: '20 pepsi 2l', hl: 0 },
-            { t: ', ' },
-            { t: '10 borsec 0.5', hl: 1 },
-            { t: ' și ' },
-            { t: 'berea obișnuită', hl: 2 },
-            { t: ', mersi' }
-          ],
-          lines: [
-            { sku: 'Pepsi 2L ×6', qty: 20, unit: '€13.80', total: '€276.00', stock: 'pe stoc' },
-            { sku: 'Borsec 0.5L ×12', qty: 10, unit: '€7.20', total: '€72.00', stock: 'pe stoc' },
-            { sku: 'Ursus Premium ×24', qty: 3, unit: '€26.40', total: '€79.20', stock: 'pe stoc', tag: 'din ultimele 6 comenzi' }
-          ],
-          so: 'SO-48222',
-          sentNote: 'Confirmare trimisă clientului · WhatsApp · 09:02'
-        },
-        {
-          id: 'pdf',
-          kind: 'PDF',
-          from: 'Metro Cluj',
-          title: 'PO-2291.pdf',
-          time: '09:04',
-          pdfNote: 'Tabelul comenzii, citit rând cu rând:',
-          segs: [],
-          lines: [
-            { sku: 'Borsec 0.5L ×12', qty: 24, unit: '€6.90', total: '€165.60', stock: 'pe stoc' },
-            { sku: 'Aqua Carpatica 2L ×6', qty: 12, unit: '€9.80', total: '€117.60', stock: 'pe stoc' },
-            { sku: 'Ursus Premium ×24', qty: 10, unit: '€25.20', total: '€252.00', stock: 'pe stoc' },
-            { sku: 'Margarină Unirea ×40', qty: 6, unit: '€58.00', total: '€348.00', stock: 'pe stoc' }
-          ],
-          so: 'SO-48223',
-          sentNote: 'Confirmare trimisă clientului · email · 09:07'
-        }
-      ],
-      confirmLabel: 'Confirmă și scrie în ' + ERP_RO,
-      written: 'Scris în ' + ERP_RO + ' · '
-    },
+      contact: {
+        title: 'Vezi-l pe comenzile tale.',
+        lead: 'Programează 30 de minute cu Armin. Ne uităm cum îți ajung comenzile azi și îți arătăm agenții pe genul tău de muncă.',
+        book: 'Programează un demo',
+        try: 'Încearcă demo-ul live',
+        write: 'Sau scrie la',
+      },
 
-    m2: {
-      cols: { name: 'Client', usual: 'Obișnuit/săpt.', trend: 'Ultimele 8 săpt.', status: 'Stare' },
-      onPattern: 'în ritm',
-      caption: 'Setezi regula o dată: cui, când, ce ofertă. Ekron trimite după regulă și îți arată aici fiecare mesaj.',
-      hint: 'Apasă pe un rând marcat ca să vezi mesajul pregătit de Ekron.',
-      rows: [
-        { name: 'Magazin Aurora', usual: '€1,310', spark: [1240, 1350, 1180, 1420, 1290, 1330, 1310, 1360] },
-        { name: 'Metro Cluj', usual: '€2,480', spark: [2300, 2520, 2410, 2600, 2380, 2450, 2510, 2480] },
-        { name: 'Market Dorobanți', usual: '€760', spark: [720, 780, 690, 810, 740, 770, 760, 750] },
-        {
-          name: 'La Doi Pași Gheorgheni', usual: '€520',
-          spark: [540, 560, 510, 530, 490, 410, 360, 320],
-          flag: '38% sub obișnuit',
-          draft: {
-            channel: 'whatsapp',
-            text: 'De obicei luați 20 de baxuri de Pepsi 2L în perioada asta. Săptămâna asta e cu €0.30 pe bax mai puțin, până vineri.',
-            timeline: ['Trimis 09:14', 'Deschis 09:31', 'Răspuns „pune-mi 20”', 'Comandă citită', 'Scris în ' + ERP_RO + ' · SO-48230']
-          }
-        },
-        {
-          name: 'Profi Mănăștur', usual: '€880',
-          spark: [860, 910, 840, 890, 870, 900, 880, 120],
-          flag: 'de recomandat, ziua 12 din 9',
-          draft: {
-            channel: 'email',
-            text: 'E ziua 12 de la ultima comandă; de obicei recomandați la 9 zile. Coșul vostru obișnuit e pregătit: 12 × Borsec 0.5L ×12, 6 × Lays Sare 140g ×20. Răspundeți cu da și pleacă mâine.',
-            timeline: ['Trimis 09:16', 'Deschis 09:40', 'Răspuns „da, trimiteți”', 'Comandă citită', 'Scris în ' + ERP_RO + ' · SO-48231']
-          }
-        },
-        { name: 'Hostel Nord', usual: '€340', spark: [320, 350, 310, 360, 330, 340, 350, 330] },
-        { name: 'Boutique HoReCa Someș', usual: '€1,240', spark: [1240, 1180, 1310, 980, 760, 520, 410, 380], status: 'ofertă trimisă · luni' }
-      ]
+      footer: {
+        label: 'Subsol',
+        live: 'Demo live',
+        book: 'Programează un demo',
+        questions: 'Întrebări',
+        copyright: '© 2026 Ekron',
+      },
     },
-
-    m3: {
-      emailFrom: 'Metro Cluj',
-      emailTitle: 'Cerere de preț',
-      emailBody: 'Trimiteți-mi cel mai bun preț pentru 40 de baxuri Pepsi 2L și 60 de baxuri Aqua Carpatica 2L, livrare săptămâna viitoare.',
-      note: 'Prețul de listă, stocul și pragul de marjă vin din ' + ERP_RO + '.',
-      cols: ['Linie', 'Listă', 'Stoc', 'Ofertă', 'Marjă'],
-      lines: [
-        { sku: 'Pepsi 2L ×6', qty: 40, list: '€13.20', stock: '210 ✓', price: 12.60, cost: 10.84, floor: 0.11, marginLabel: '14%' },
-        { sku: 'Aqua Carpatica 2L ×6', qty: 60, list: '€9.80', stock: '340 ✓', price: 9.10, cost: 8.10, floor: 0.11, marginLabel: 'la prag, 11%', atFloor: true }
-      ],
-      belowFloor: 'sub prag',
-      adjustHint: 'Scrie un preț nou pentru linia Aqua Carpatica. Marja se recalculează pe măsură ce scrii.',
-      sendQuote: 'Trimite oferta',
-      sent: 'Ofertă trimisă · dacă acceptă, devine comandă în ' + ERP_RO + ' fără retastare.'
-    },
-
-    m4: {
-      title: 'Azi · Radu Ionescu · 9 opriri',
-      ranked: 'Ordonate după cât valorează vizita',
-      bring: 'De adus în discuție',
-      collect: 'De încasat',
-      tapHint: 'Apasă pe o oprire ca să o deschizi.',
-      holdHint: 'Ține apăsat și dictează comanda. Simulat aici.',
-      micLabel: 'Ține apăsat și vorbește',
-      back: 'Înapoi la listă',
-      stops: [
-        {
-          name: 'Market Dorobanți',
-          reason: '2 facturi, 41 de zile restanță, €2,140',
-          reasonTone: 'neg',
-          collectNote: 'De încasat: €2,140 · 2 facturi · 41 de zile',
-          bring: [
-            { sku: 'Margarină Unirea ×40', why: 'preț nou de luni, cumpără lunar' },
-            { sku: 'Lays Sare 140g ×20', why: 'se vinde bine în magazine de mărimea lor' }
-          ]
-        },
-        {
-          name: 'La Doi Pași Gheorgheni',
-          reason: '38% sub obișnuit',
-          reasonTone: 'neg',
-          collectNote: '',
-          bring: [
-            { sku: 'Pepsi 2L ×6', why: 'cu €0.30 pe bax mai puțin până vineri' },
-            { sku: 'Ursus Premium ×24', why: 'în coșul lor obișnuit, lipsește din ultimele 2 comenzi' }
-          ]
-        },
-        {
-          name: 'Profi Mănăștur',
-          reason: 'de recomandat, ziua 12 din 9',
-          reasonTone: 'neg',
-          collectNote: '',
-          bring: [
-            { sku: 'Borsec 0.5L ×12', why: 'comanda lor obișnuită, 12 baxuri' },
-            { sku: 'Aqua Carpatica 2L ×6', why: 'din nou pe stoc săptămâna asta' }
-          ]
-        }
-      ],
-      transcript: 'douăzeci pepsi doi litri, zece borsec mic, și adaugă energizantul nou, cinci',
-      voiceLines: [
-        { sku: 'Pepsi 2L ×6', qty: 20, unit: '€13.80', total: '€276.00' },
-        { sku: 'Borsec 0.5L ×12', qty: 10, unit: '€7.20', total: '€72.00' },
-        { sku: 'Energy drink 250ml ×24', qty: 5, unit: '€31.20', total: '€156.00', tag: 'SKU nou' }
-      ],
-      confirmLabel: 'Confirmă și scrie în ' + ERP_RO,
-      done: 'Scris în ' + ERP_RO + ' · SO-48234'
-    },
-
-    m5: {
-      readyHead: '31 de comenzi pregătite',
-      readySub: 'de azi-dimineață, din email, WhatsApp, PDF și de la agenți',
-      orders: ['Magazin Aurora · €1,076.00', 'Metro Cluj · €883.20', 'Boutique HoReCa Someș · €427.20', 'Profi Mănăștur · €214.80', 'La Doi Pași Gheorgheni · €276.00', '+ încă 26'],
-      vans: [
-        { name: 'Duba 1', stops: '23 opriri', km: '142 km', back: 'înapoi 16:10' },
-        { name: 'Duba 2', stops: '8 opriri', km: '61 km', back: 'înapoi 16:30' }
-      ],
-      mapNote: 'Hartă abstractă · opriri de probă',
-      driverHead: 'Duba 2 · ecranul șoferului',
-      driverStops: [
-        { n: '01', name: 'Market Dorobanți', addr: 'Str. Dorobanților 18', unload: '4 baxuri', collect: 'de încasat €2,140' },
-        { n: '02', name: 'Profi Mănăștur', addr: 'Str. Mănăștur 102', unload: '18 baxuri', collect: 'de încasat €480' },
-        { n: '03', name: 'La Doi Pași Gheorgheni', addr: 'Str. Unirii 4', unload: '20 baxuri', collect: '' },
-        { n: '04', name: 'Hostel Nord', addr: 'Str. Gării 22', unload: '6 baxuri', collect: '' }
-      ],
-      sendLabel: 'Trimite șoferilor',
-      done: 'Trimis · ambii șoferi au ordinea opririlor și notele de încasare.'
-    },
-
-    m6: {
-      alertsHead: '#alerte',
-      eodHead: '#sfârșit-de-zi',
-      caption: 'Agentele nu vorbesc între ele. Când ceva are nevoie de un om, agentul îi spune acelui om.',
-      posts: [
-        {
-          agent: 'Agentul de marjă',
-          time: '07:20',
-          text: 'Margarină Unirea ×40 s-a vândut sub cost pe 3 comenzi săptămâna asta (Metro Cluj, preț manual). Costul a crescut cu 6% pe data de 2, lista de prețuri nu.',
-          suggest: 'Propunere: actualizează nivelul 2 la €61.50.',
-          did: 'Actualizat · lista de prețuri nivel 2 · €61.50 de mâine.',
-          ignored: 'Ignorat · nu mai semnalează acest SKU săptămâna asta.'
-        },
-        {
-          agent: 'Agentul de stoc',
-          time: '07:35',
-          text: 'Borsec 0.5L ×12 se termină joi la cererea curentă de pe rute: 32 de baxuri rămase, comanda Magazin Aurora le ia pe toate 32.',
-          suggest: 'Propunere: comandă de aprovizionare pentru 120 de baxuri, livrare miercuri.',
-          did: 'Ciornă PO-1180 creată · așteaptă confirmarea ta.',
-          ignored: 'Ignorat · semnalează din nou dacă mai cresc comenzile de joi.'
-        },
-        {
-          agent: 'Agentul de încasări',
-          time: '08:05',
-          text: 'Market Dorobanți a plasat azi-dimineață o comandă de €480, în timp ce €2,140 sunt restante de 41 de zile.',
-          suggest: 'Propunere: ține comanda până se stabilește o dată de plată și pune-o pe vizita lui Radu de azi.',
-          did: 'Reținută · pe lista de vizite a lui Radu · comanda pleacă la da-ul tău.',
-          ignored: 'Eliberată · comanda pleacă pe ruta de azi.'
-        }
-      ],
-      eod: [
-        'Radu: 9 vizite, 7 comenzi, €3,120 încasați',
-        'Elena: 7 vizite, 5 comenzi, €1,980 încasați',
-        'Duba 1: 23 de opriri livrate, 2 retururi ridicate',
-        'Duba 2: 8 opriri livrate, înapoi la 16:20'
-      ]
-    }
   };
 
   return { en: en, ro: ro };

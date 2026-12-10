@@ -24,7 +24,7 @@ window.EKRON_DATA = (function () {
     erp: ERP_EN,
 
     ui: {
-      nav: { optimizer: 'Optimizer', erp: 'Ekron ERP', demo: 'Live demo', cta: 'Book a demo' },
+      nav: { optimizer: 'Optimizer', erp: 'Ekron ERP', roi: 'ROI calculator', demo: 'Live demo', cta: 'Book a demo' },
       hero: {
         eyebrow: 'Ekron Optimizer, for the ERP you already run',
         h1a: 'Keep your ERP.',
@@ -438,7 +438,7 @@ window.EKRON_DATA = (function () {
     erp: ERP_RO,
 
     ui: {
-      nav: { optimizer: 'Optimizer', erp: 'Ekron ERP', demo: 'Demo live', cta: 'Programăm un demo' },
+      nav: { optimizer: 'Optimizer', erp: 'Ekron ERP', roi: 'Calculator ROI', demo: 'Demo live', cta: 'Programăm un demo' },
       hero: {
         eyebrow: 'Ekron Optimizer, pentru ERP-ul pe care îl ai deja',
         h1a: 'Păstrezi ERP-ul.',

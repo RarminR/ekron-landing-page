@@ -29,7 +29,6 @@
   --ek-ease: cubic-bezier(0.2, 0, 0, 1);
   --ek-gutter: 24px;
   --ek-section: 96px;
-  --ek-rail: 72px;
   --ek-header: 72px;
 }
 
@@ -56,7 +55,7 @@ button { font: inherit; color: inherit; }
 
 /* Focus: a 2px green ring, white on green and night. */
 :focus-visible { outline: 2px solid var(--ek-green); outline-offset: 2px; border-radius: 0; }
-.ek-ground-green :focus-visible, .ek-ground-night :focus-visible, .ek-rail :focus-visible { outline-color: var(--ek-white); }
+.ek-ground-green :focus-visible, .ek-ground-night :focus-visible { outline-color: var(--ek-white); }
 .ek-ask :focus-visible { outline-color: var(--ek-green); }
 
 .ek-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -90,14 +89,7 @@ button { font: inherit; color: inherit; }
 .ek-ground-green .ek-eyebrow { color: var(--ek-pale); }
 .ek-ground-night .ek-eyebrow { color: var(--ek-soft); }
 
-/* ---------- Layout: the rail, the header, the container, the sections */
-.ek-rail { display: none; }
-@media (min-width: 1024px) {
-  body { padding-left: var(--ek-rail); }
-  .ek-rail { display: block; position: fixed; inset: 0 auto 0 0; width: var(--ek-rail); background: var(--ek-green); z-index: 30; }
-  .ek-rail-tile { display: flex; width: var(--ek-rail); height: var(--ek-header); align-items: center; justify-content: center; background: var(--ek-deep); }
-  .ek-rail-mark { width: 28px; height: auto; fill: var(--ek-white); }
-}
+/* ---------- Layout: the header, the container, the sections */
 
 .ek-header {
   position: sticky; top: 0; z-index: 20; height: var(--ek-header);

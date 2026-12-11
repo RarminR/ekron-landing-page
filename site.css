@@ -102,11 +102,12 @@ button { font: inherit; color: inherit; }
 .ek-logo { display: block; flex: none; }
 .ek-logo img { width: 123px; height: auto; }
 .ek-nav { display: flex; gap: 24px; margin-left: auto; }
-.ek-nav a { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ek-text-2); text-decoration: none; padding: 6px 0; }
+.ek-nav a { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ek-text-2); text-decoration: none; padding: 6px 0; white-space: nowrap; }
 .ek-nav a:hover { color: var(--ek-green); }
 .ek-header-actions { display: flex; gap: 12px; margin-left: 8px; }
-/* Five links and two buttons need the room: under 1100 the links go, under 768 only Book a demo stays. */
-@media (max-width: 1099px) { .ek-nav { display: none; } .ek-header-actions { margin-left: auto; } }
+/* Six links and two buttons need the room (the Romanian ones most): under 1200 the links go, under 768 only
+   Book a demo stays. */
+@media (max-width: 1199px) { .ek-nav { display: none; } .ek-header-actions { margin-left: auto; } }
 @media (max-width: 767px) { .ek-header-actions .ek-header-live { display: none; } }
 
 .ek-container { max-width: calc(1200px + 2 * var(--ek-gutter)); margin: 0 auto; padding: 0 var(--ek-gutter); position: relative; }

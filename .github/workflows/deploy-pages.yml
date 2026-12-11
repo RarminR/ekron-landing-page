@@ -25,23 +25,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Assemble static site
-        run: |
-          set -euo pipefail
-          mkdir -p _site/assets
-          # Ekron.dc.html is the editable source of truth; publish it as index.html.
-          cp Ekron.dc.html _site/index.html
-          cp support.js _site/support.js
-          cp data.js _site/data.js
-          cp -R assets/. _site/assets/
-          # The ROI calculator, self-contained, at ekron.ai/roi.
-          mkdir -p _site/roi
-          cp roi.html _site/roi/index.html
-          # Tell GitHub Pages not to run Jekyll over the output.
-          touch _site/.nojekyll
-          # Custom domain — reassert it on every Actions deploy so it can't reset.
-          echo 'ekron.ai' > _site/CNAME
-          # uploads/ (raw source originals, ~22 MB) is intentionally NOT published.
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build the site
+        # index.template.html rendered with data.js into _site/: English at /, Romanian at /ro/, the ROI calculator
+        # at /roi/, assets, .nojekyll and the CNAME. Fails on an unrendered key, a dash or a retired phrase.
+        run: node build.mjs
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

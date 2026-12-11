@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ ui.meta.title }}</title>
+<meta name="description" content="{{ ui.meta.description }}">
+<meta name="theme-color" content="#2E5E3F">
+<link rel="canonical" href="{{ origin }}{{ path }}">
+<link rel="alternate" hreflang="en" href="{{ origin }}/">
+<link rel="alternate" hreflang="ro" href="{{ origin }}/ro/">
+<link rel="alternate" hreflang="x-default" href="{{ origin }}/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<!-- TODO(og-image): the repo does not generate one. Replace assets/og-image.jpg with a 1200 by 630 green card
+     carrying the mark and the H1; the current file still shows the old ERP framing. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ekron">
+<meta property="og:title" content="{{ ui.meta.title }}">
+<meta property="og:description" content="{{ ui.meta.description }}">
+<meta property="og:url" content="{{ origin }}{{ path }}">
+<meta property="og:image" content="{{ origin }}/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ ui.meta.ogAlt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ ui.meta.title }}">
+<meta name="twitter:description" content="{{ ui.meta.description }}">
+<meta name="twitter:image" content="{{ origin }}/assets/og-image.jpg">
+<script>
+  // Script on: motion may run. Old links with ?lang=ro open the Romanian page.
+  document.documentElement.className = "js";
+  if (location.pathname === "/" && /[?&]lang=ro\b/.test(location.search)) location.replace("/ro/" + location.hash);
+</script>
+<script type="application/ld+json">{{ faqJsonLd }}</script>
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="ek-skip" href="#main">{{ ui.skip }}</a>
+
+<header class="ek-header" id="top">
+  <div class="ek-header-inner">
+    <a class="ek-logo" href="{{ path }}" aria-label="{{ ui.nav.home }}"><img src="/assets/logo/ekron-lockup.svg" width="123" height="30" alt=""></a>
+    <nav class="ek-nav" aria-label="{{ ui.nav.label }}">
+      <a href="#how">{{ ui.nav.how }}</a>
+      <a href="#team">{{ ui.nav.team }}</a>
+      <a href="#control">{{ ui.nav.control }}</a>
+      <a href="#pilot">{{ ui.nav.pilot }}</a>
+      <a href="#questions">{{ ui.nav.questions }}</a>
+      <a href="/roi/">{{ ui.nav.roi }}</a>
+    </nav>
+    <div class="ek-header-actions">
+      <a class="ek-btn ek-btn-secondary ek-header-live" href="{{ links.try }}">{{ ui.nav.live }}</a>
+      <a class="ek-btn ek-btn-primary" href="{{ links.book }}">{{ ui.nav.book }}</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. Hero, on green -->
+  <section class="ek-section ek-ground-green ek-hero" aria-labelledby="hero-title">
+    {{ mark "ek-hero-mark" }}
+    <div class="ek-container ek-hero-grid">
+      <div class="ek-hero-text" data-reveal-group>
+        <p class="ek-eyebrow" data-reveal>{{ ui.hero.eyebrow }}</p>
+        <h1 class="ek-display" id="hero-title" data-reveal>{{ ui.hero.h1 }} <em>{{ ui.hero.h1em }}</em></h1>
+        <p class="ek-lead" data-reveal>{{ ui.hero.lead }}</p>
+        <div class="ek-actions" data-reveal>
+          <a class="ek-btn ek-btn-white" href="{{ links.book }}">{{ ui.hero.book }}</a>
+          <a class="ek-btn ek-btn-outline-white" href="{{ links.try }}">{{ ui.hero.try }}</a>
+        </div>
+        <p class="ek-note" data-reveal>{{ ui.hero.note }}</p>
+      </div>
+
+      <div class="ek-ask" data-ask aria-label="{{ ui.ask.label }}" role="region" data-reveal>
+        <div class="ek-ask-items">
+          {{#each ui.ask.items as ask}}
+          <article class="ek-ask-item" data-ask-item>
+            <div class="ek-ask-bar">
+              {{ mark "ek-ask-mark" }}
+              <p class="ek-ask-question" data-ask-question>{{ ask.question }}</p>
+              <span class="ek-ask-send" aria-hidden="true">{{ icon "arrow-up" 16 }}</span>
+            </div>
+            <p class="ek-ask-answer" data-ask-row>{{ ask.answer }}</p>
+            <table class="ek-ask-table" data-ask-row>
+              <thead><tr>{{#each ask.cols as col}}<th scope="col">{{ col }}</th>{{/each}}</tr></thead>
+              <tbody>
+                {{#each ask.rows as row}}
+                <tr data-ask-row>
+                  {{#if ask.kind == "rhythm"}}
+                  <td>{{ row.0 }}</td><td>{{ rhythm row.1 }}</td><td>{{ row.2 }}</td>
+                  {{else}}
+                  <td>{{ row.0 }}</td><td class="ek-num">{{ row.1 }}</td><td class="ek-num">{{ row.2 }}</td>
+                  {{/if}}
+                </tr>
+                {{/each}}
+              </tbody>
+            </table>
+            {{#if ask.kind == "rhythm"}}
+            <p class="ek-rhythm-legend" data-ask-row>
+              <span><span class="ek-rhythm-full"></span>{{ ui.ask.legend.full }}</span>
+              <span><span class="ek-rhythm-half"></span>{{ ui.ask.legend.half }}</span>
+              <span><span class="ek-rhythm-none"></span>{{ ui.ask.legend.none }}</span>
+            </p>
+            {{/if}}
+            <div class="ek-decision" data-ask-row>
+              <p>{{ ask.decision }}</p>
+              <div class="ek-decision-buttons">
+                <span class="ek-btn ek-btn-quiet ek-btn-small">{{ ask.quiet }}</span>
+                <span class="ek-btn ek-btn-primary ek-btn-small">{{ ask.primary }}</span>
+              </div>
+            </div>
+          </article>
+          {{/each}}
+        </div>
+        <div class="ek-ask-foot">
+          <span>{{ ui.ask.examples }}</span>
+          <button class="ek-toggle" type="button" data-ask-toggle aria-pressed="false" hidden>
+            <span class="ek-toggle-pause">{{ icon "pause" 14 }}<span>{{ ui.ask.pause }}</span></span>
+            <span class="ek-toggle-play">{{ icon "play" 14 }}<span>{{ ui.ask.play }}</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. The problem, on paper -->
+  <section class="ek-section ek-ground-paper" aria-labelledby="problem-title">
+    <div class="ek-container">
+      <div class="ek-intro" data-reveal-group>
+        <p class="ek-eyebrow" data-reveal>{{ ui.problem.eyebrow }}</p>
+        <h2 class="ek-title" id="problem-title" data-reveal>{{ ui.problem.title }}</h2>
+        <p class="ek-lead" data-reveal>{{ ui.problem.lead }}</p>
+      </div>
+      <div class="ek-grid ek-grid-3" data-reveal-group>
+        <!-- TODO(source): 9 minutes for an order typed by hand. No source in the repo; add the study or our own timing. -->
+        <!-- TODO(source): under 1 minute with Ekron. Measured on which pilot or demo? -->
+        <!-- TODO(source): 12% more revenue from revisits and outreach. The ROI calculator cites McKinsey on AI in sales
+             (mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/ai-powered-marketing-and-sales-reach-new-heights-with-generative-ai);
+             confirm that is the source for this figure. -->
+        {{#each ui.problem.facts as fact}}
+        <div class="ek-fact" data-reveal>
+          <p class="ek-label">{{ fact.label }}</p>
+          <p class="ek-fact-figure">{{ fact.figure }}</p>
+          <p class="ek-body">{{ fact.line }}</p>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. How it works, on green -->
+  <section class="ek-section ek-ground-green" id="how" aria-labelledby="how-title">
+    <div class="ek-container">
+      <div class="ek-intro" data-reveal-group>
+        <p class="ek-eyebrow" data-reveal>{{ ui.how.eyebrow }}</p>
+        <h2 class="ek-title" id="how-title" data-reveal>{{ ui.how.title }}</h2>
+        <p class="ek-lead" data-reveal>{{ ui.how.lead }}</p>
+      </div>
+      <div class="ek-diagram" role="img" aria-label="{{ ui.how.aria }}" data-diagram data-reveal>
+        <svg class="ek-diagram-lines" aria-hidden="true" focusable="false" data-diagram-lines></svg>
+        <div class="ek-diagram-col">
+          <p class="ek-diagram-head">{{ ui.how.connects }}</p>
+          <ul class="ek-chips" data-diagram-inputs>
+            {{#each ui.how.inputs as input}}<li class="ek-chip">{{ input }}</li>{{/each}}
+            <li class="ek-chip ek-chip-system">{{ ui.how.erp }}</li>
+          </ul>
+        </div>
+        <div class="ek-diagram-col ek-diagram-mid">
+          <p class="ek-diagram-head">{{ ui.how.remembers }}</p>
+          <div class="ek-memory" data-diagram-memory>
+            <p class="ek-memory-title">{{ ui.how.memoryTitle }}</p>
+            <p class="ek-memory-line">{{ ui.how.memoryLine }}</p>
+          </div>
+        </div>
+        <div class="ek-diagram-col">
+          <p class="ek-diagram-head">{{ ui.how.does }}</p>
+          <ul class="ek-chips" data-diagram-outputs>
+            {{#each ui.how.agents as agent}}<li class="ek-chip">{{ agent }}</li>{{/each}}
+            <li class="ek-chip ek-chip-open">{{ ui.how.open }}</li>
+          </ul>
+        </div>
+      </div>
+      <p class="ek-diagram-foot" data-reveal>{{ ui.how.approve }}</p>
+    </div>
+  </section>
+
+  <!-- 4. Your AI employees, on paper -->
+  <section class="ek-section ek-ground-paper" id="team" aria-labelledby="team-title">
+    <div class="ek-container">
+      <div class="ek-intro" data-reveal-group>
+        <p class="ek-eyebrow" data-reveal>{{ ui.team.eyebrow }}</p>
+        <h2 class="ek-title" id="team-title" data-reveal>{{ ui.team.title }}</h2>
+        <p class="ek-lead" data-reveal>{{ ui.team.lead }}</p>
+      </div>
+      <div class="ek-grid ek-grid-4" data-reveal-group>
+        {{#each ui.team.cards as card}}
+        <div class="ek-card ek-card-white" data-reveal>
+          <span class="ek-glyph-tile">{{ glyph card.glyph }}</span>
+          <h3 class="ek-card-title">{{ card.title }}</h3>
+          <p class="ek-body">{{ card.body }}</p>
+        </div>
+        {{/each}}
+      </div>
+      <p class="ek-closing-line" data-reveal>{{ ui.team.next }}</p>
+    </div>
+  </section>
+
+  <!-- 5. Watch an agent work, at night -->
+  <section class="ek-section ek-ground-night" id="work" aria-labelledby="work-title">
+    <div class="ek-container">
+      <div class="ek-intro" data-reveal-group>
+        <p class="ek-eyebrow" data-reveal>{{ ui.work.eyebrow }}</p>
+        <h2 class="ek-title" id="work-title" data-reveal>{{ ui.work.title }}</h2>
+        <p class="ek-lead" data-reveal>{{ ui.work.lead }}</p>
+      </div>
+      <div class="ek-tabs" data-tabs>
+        <div class="ek-tablist" role="tablist" aria-label="{{ ui.work.tabsLabel }}">
+          {{#each ui.work.panels as panel}}
+          <button class="ek-tab" type="button" role="tab" id="work-tab-{{ @n }}" aria-controls="work-panel-{{ @n }}" aria-selected="{{#if @first}}true{{else}}false{{/if}}" tabindex="{{#if @first}}0{{else}}-1{{/if}}">{{ panel.tab }}</button>
+          {{/each}}
+        </div>
+        {{#each ui.work.panels as panel}}
+        <div class="ek-tabpanel" role="tabpanel" id="work-panel-{{ @n }}" aria-labelledby="work-tab-{{ @n }}" tabindex="0" data-tabpanel>
+          <div class="ek-work-text">
+            <p class="ek-tabpanel-tab">{{ panel.tab }}</p>
+            <h3 class="ek-card-title">{{ panel.agent }}</h3>
+            <ul class="ek-bullets">
+              {{#each panel.bullets as bullet}}<li>{{ bullet }}</li>{{/each}}
+            </ul>
+            <a class="ek-link-white" href="{{ links.try }}">{{ ui.work.demo }}</a>
+          </div>
+          <div class="ek-log">
+            <div class="ek-log-head">
+              <span class="ek-avatar">{{ mark "ek-avatar-mark" }}</span>
+              <span class="ek-log-agent">{{ panel.agent }}</span>
+              <span class="ek-log-when">{{ ui.work.today }}</span>
+            </div>
+            <ol class="ek-log-rows">
+              {{#each panel.rows as row}}
+              <li class="ek-log-row" data-log-row>
+                <time class="ek-log-time">{{ row.time }}</time>
+                <span class="ek-log-icon">{{ icon row.icon 16 }}</span>
+                <span class="ek-log-text"><span class="ek-log-title">{{ row.title }}</span><span class="ek-log-line">{{ row.line }}</span></span>
+                <span class="ek-tag ek-tag-{{ row.tone }}">{{ row.tag }}</span>
+              </li>
+              {{/each}}
+            </ol>
+          </div>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Control, on white -->
+  <section class="ek-section ek-ground-white" id="control" aria-labelledby="control-title">
+    <div class="ek-container">
+      <div class="ek-intro" data-reveal-group>
+        <p class="ek-eyebrow" data-reveal>{{ ui.control.eyebrow }}</p>
+        <h2 class="ek-title" id="control-title" data-reveal>{{ ui.control.title }}</h2>
+        <p class="ek-lead" data-reveal>{{ ui.control.lead }}</p>
+      </div>
+      <div class="ek-grid ek-grid-4" data-reveal-group>
+        {{#each ui.control.cards as card}}
+        <div class="ek-card ek-card-sage" data-reveal>
+          <span class="ek-card-icon">{{ icon card.icon 24 }}</span>
+          <h3 class="ek-card-title">{{ card.title }}</h3>
+          <p class="ek-body">{{ card.body }}</p>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Pilot, on green -->
+  <section class="ek-section ek-ground-green" id="pilot" aria-labelledby="pilot-title">
+    <div class="ek-container">
+      <div class="ek-intro" data-reveal-group>
+        <p class="ek-eyebrow" data-reveal>{{ ui.pilot.eyebrow }}</p>
+        <h2 class="ek-title" id="pilot-title" data-reveal>{{ ui.pilot.title }}</h2>
+        <p class="ek-lead" data-reveal>{{ ui.pilot.lead }}</p>
+      </div>
+      <ol class="ek-grid ek-grid-3 ek-steps" data-reveal-group>
+        {{#each ui.pilot.steps as step}}
+        <li class="ek-card ek-card-deep" data-reveal>
+          <span class="ek-step-n">{{ step.n }}</span>
+          <h3 class="ek-card-title">{{ step.title }}</h3>
+          <p class="ek-body">{{ step.body }}</p>
+        </li>
+        {{/each}}
+      </ol>
+      <p class="ek-closing-line" data-reveal>{{ ui.pilot.close }}</p>
+    </div>
+  </section>
+
+  <!-- 8. Questions, at night -->
+  <section class="ek-section ek-ground-night" id="questions" aria-labelledby="questions-title">
+    <div class="ek-container ek-faq-grid">
+      <div class="ek-intro" data-reveal-group>
+        <h2 class="ek-title" id="questions-title" data-reveal>{{ ui.questions.title }}</h2>
+      </div>
+      <div class="ek-faq" data-reveal>
+        {{#each ui.questions.items as item}}
+        <details class="ek-faq-item"{{#if @first}} open{{/if}}>
+          <summary><span class="ek-faq-q">{{ item.q }}</span><span class="ek-faq-sign" aria-hidden="true"><span class="ek-faq-plus">{{ icon "plus" 16 }}</span><span class="ek-faq-minus">{{ icon "minus" 16 }}</span></span></summary>
+          <p class="ek-body">{{ item.a }}</p>
+        </details>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Closing band, on green -->
+  <section class="ek-section ek-ground-green ek-contact" id="contact" aria-labelledby="contact-title">
+    {{ mark "ek-contact-mark" }}
+    <div class="ek-container" data-reveal-group>
+      <h2 class="ek-title" id="contact-title" data-reveal>{{ ui.contact.title }}</h2>
+      <p class="ek-lead" data-reveal>{{ ui.contact.lead }}</p>
+      <div class="ek-actions" data-reveal>
+        <a class="ek-btn ek-btn-white" href="{{ links.book }}">{{ ui.contact.book }}</a>
+        <a class="ek-btn ek-btn-outline-white" href="{{ links.try }}">{{ ui.contact.try }}</a>
+      </div>
+      <p class="ek-note" data-reveal>{{ ui.contact.write }} <a class="ek-link-white" href="mailto:{{ links.email }}">{{ links.email }}</a></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- 10. Footer, at night -->
+<footer class="ek-footer ek-ground-night">
+  <div class="ek-container ek-footer-inner">
+    <img src="/assets/logo/ekron-lockup-white.svg" width="123" height="30" alt="ekron.ai">
+    <nav class="ek-footer-links" aria-label="{{ ui.footer.label }}">
+      <a href="{{ links.try }}">{{ ui.footer.live }}</a>
+      <a href="{{ links.book }}">{{ ui.footer.book }}</a>
+      <a href="#questions">{{ ui.footer.questions }}</a>
+      <a href="/roi/">{{ ui.footer.roi }}</a>
+      <a href="mailto:{{ links.email }}">{{ links.email }}</a>
+    </nav>
+    <p class="ek-footer-copy">{{ ui.footer.copyright }}</p>
+  </div>
+</footer>
+</body>
+</html>

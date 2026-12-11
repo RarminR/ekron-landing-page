@@ -1,31 +1,30 @@
-# Ekron — landing page
+# Ekron landing page
 
-A single-page marketing site for Ekron, an AI-native ERP for FMCG distribution.
+The marketing site for Ekron, the AI layer for wholesale distributors: it connects to email, WhatsApp, phone,
+documents and the ERP a distributor already runs, and puts AI employees on the jobs the team does by hand.
 
-The page is one self-contained HTML document (`Ekron.dc.html`) rendered by a
-small client-side runtime (`support.js`), which loads React from a CDN and
-mounts the `<x-dc>` template. There is no build step for the page itself.
+The page is static HTML built at deploy time, so every word is in the HTML the server sends. Script only animates.
 
 ```
-Ekron.dc.html   ← editable source of truth (the page)
-support.js      ← runtime that renders it (loads React/Babel from unpkg)
-data.js         ← scripted-walkthrough data + EN/RO copy for the
-                  interactive modules (hero chat M0, tabs M1–M6)
-roi.html        ← the ROI calculator, self-contained, published at /roi
-assets/         ← images, videos, posters, OG image, favicon (shipped)
-uploads/        ← raw source originals, NOT published (kept for reference)
+index.template.html  the page, with {{ ui.section.key }} placeholders
+data.js              every string, English and Romanian, keyed by section
+site.css             the Ekron design system for the website (tokens, ek- components)
+site.js              motion only: reveals, the ask demo, the diagram, tabs, log rows
+build.mjs            renders the template into _site/ (no dependencies)
+roi.html             the ROI calculator, self-contained, published at /roi
+assets/              fonts (Space Grotesk), logos, favicon, OG image
+uploads/             raw source originals, NOT published (kept for reference)
 ```
 
-All interactive demos are scripted: no network calls, no model calls. Every
-conversation, order line and price they show lives in `data.js`. The RO
-strings are served with `?lang=ro` (new sections and modules only).
+`node build.mjs` writes `_site/index.html` (English), `_site/ro/index.html` (Romanian, also reached by the old
+`?lang=ro`), `_site/roi/index.html`, the assets, `.nojekyll` and the `CNAME`. The build fails on an unrendered
+`{{ }}`, an em or en dash, a cedilla letter (Romanian uses ș and ț) or a retired phrase from the ERP era.
 
 ## Deploying to GitHub Pages
 
 Publishing is automated by `.github/workflows/deploy-pages.yml`. On every push
-to `main` it assembles a clean site (copies `Ekron.dc.html` to `index.html`,
-includes `support.js` and `assets/`, adds `.nojekyll`, and excludes the large
-`uploads/` folder) and deploys it.
+to `main` it runs `node build.mjs` and deploys `_site/` (the large `uploads/`
+folder is never published).
 
 **One-time setup:** in the repository, go to **Settings → Pages → Build and
 deployment → Source** and select **GitHub Actions**. Then push to `main` (or
@@ -47,16 +46,14 @@ take up to ~24h); then enable **Enforce HTTPS** in Settings → Pages.
 
 ## Local preview
 
-The runtime needs an HTTP server (the `assets/` and `support.js` paths are
-relative) and internet access (React loads from a CDN):
-
 ```sh
-python3 -m http.server 8000
-# then open http://localhost:8000/Ekron.dc.html
+node build.mjs && cd _site && python3 -m http.server 8000
+# then open http://localhost:8000/ and http://localhost:8000/ro/
 ```
 
 ## Editing
 
-Edit `Ekron.dc.html`. The visible markup lives inside `<x-dc>`; page metadata
-(title, description, Open Graph tags, favicon) lives in the static `<head>` so
-search engines and social scrapers can read it without running JavaScript.
+Copy lives in `data.js`, structure in `index.template.html`. The template language is small: `{{ ui.x.y }}` for a
+string, `{{#each ui.list as item}}`, `{{#if item.kind == "rhythm"}}`, and helpers for icons (`{{ icon "mail" 16 }}`),
+Ekron glyphs, the mark and the FAQ JSON-LD. Strings marked "placeholder" in `data.js` stand in for copy from the
+approved design canvas and should be replaced before launch.
